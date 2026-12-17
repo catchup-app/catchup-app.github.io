@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CatchUp: free pop-up dictionary and translator for games, with Anki cards</title>
+<meta name="description" content="Learn languages from video games: point at a word in any game, press Alt+Q and read the translation. One click turns it into an Anki card with the sentence, a screenshot and audio. Japanese, English, German and more. Free for Windows.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CatchUp","alternateName":"CatchUp pop-up dictionary for games","applicationCategory":"EducationalApplication","operatingSystem":"Windows 10, Windows 11","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Pop-up dictionary and translator for video games. Point at a word, press Alt+Q, see the translation, and send the word to Anki with the sentence, a screenshot and audio.","url":"https://catchup-app.github.io/","downloadUrl":"https://github.com/Lskate/CatchUp/releases/latest","image":"https://catchup-app.github.io/social-preview.png","inLanguage":["en","ru"]}</script>
+<meta property="og:title" content="CatchUp: pop-up dictionary for games">
+<meta property="og:description" content="Point at a word, press Alt+Q. One click sends it to Anki. Free for Windows 10 and newer.">
+<meta property="og:image" content="https://catchup-app.github.io/social-preview.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://catchup-app.github.io/">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://catchup-app.github.io/">
+<link rel="icon" href="catchup-mascot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&family=Jersey+10&display=swap">
+<style>
+:root{
+  --bg:#0f0f10; --bg2:#151517; --card:#1c1c1f; --line:#2a2a2e; --text:#f4f4f5; --muted:#a1a1aa; --dim:#71717a;
+  --tomato:#e0442c; --tomato2:#ff6a4d; --leaf:#5fae4e; --marker:rgba(255,236,0,.42); --radius:16px;
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--tomato2);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+html:not(.ru) [lang=ru], html.ru [lang=en]{display:none !important}
+.kbd{font-weight:600;color:#fff;white-space:nowrap}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.solid{background:rgba(15,15,16,.85);backdrop-filter:blur(16px);border-color:#1f1f22}
+header .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand img{width:36px;height:36px}
+.brand:hover{text-decoration:none}
+/* logo: the same glasses glint as the big tomato, once per hover (the 150px glint scaled to 36px) */
+.brand .bm{position:relative;width:36px;height:36px;flex:none}
+.brand .shine{width:150px;height:150px;inset:auto;left:0;top:0;transform:scale(.24);transform-origin:0 0}
+.brand .lens i.wide{animation:none;transform:translateX(-25.5px) rotate(-33deg)}
+.brand .lens i.thin{animation:none;transform:translateX(-35.6px) rotate(-33deg)}
+.brand:hover .lens i.wide{animation:shineWide 4s 1 .05s}
+.brand:hover .lens i.thin{animation:shineThin 4s 1 .05s}
+.brand:hover .lens.r i{animation-delay:.16s}
+nav.links{display:flex;gap:4px;margin-left:14px}
+nav.links a{color:#c9c9cf;font-size:15px;padding:7px 12px;border-radius:8px}
+nav.links a:hover{background:rgba(255,255,255,.06);color:#fff;text-decoration:none}
+.spacer{flex:1}
+.langsw{display:flex;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.langsw button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;cursor:pointer}
+.langsw button.on{background:#fff;color:#111}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--tomato);color:#fff;font-weight:600;border-radius:12px;padding:14px 24px;font-size:16px;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;box-shadow:0 10px 30px -10px rgba(224,68,44,.8)}
+.btn:hover{background:#ec5034;text-decoration:none;transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(224,68,44,.95)}
+.btn.small{padding:8px 16px;font-size:14px;border-radius:10px;box-shadow:none}
+.btn.light{background:#fff;color:#111;box-shadow:0 10px 30px -12px rgba(255,255,255,.35)}
+.btn.light:hover{background:#f1f1f1}
+.btn svg{width:18px;height:18px}
+
+/* ===== hero ===== */
+.hero{position:relative;padding:120px 0 40px;text-align:center}
+.hero h1{font-size:60px;line-height:1.04;margin:0 auto 18px;letter-spacing:-.035em;font-weight:700;max-width:820px}
+.hero p.lead{font-size:19px;color:#d4d4d8;margin:0 auto 28px;max-width:600px}
+.hero .sub{color:var(--muted);font-size:13px;margin-top:14px}
+.hero .getbox{display:flex;flex-direction:column;align-items:center}
+
+/* a game window: real screenshots, the words in their text can be looked up */
+.gamewrap{position:relative;max-width:1100px;margin:48px auto 0;text-align:left}
+.game{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);user-select:none;-webkit-user-select:none}
+/* slides swipe: the next one comes in from the right, the current one leaves to the left */
+.slide{position:absolute;inset:0;visibility:hidden}
+.slide.on,.slide.out{visibility:visible}
+.slide.on.fromR{animation:inR .55s cubic-bezier(.4,0,.2,1)}
+.slide.on.fromL{animation:inL .55s cubic-bezier(.4,0,.2,1)}
+.slide.out.toL{animation:outL .55s cubic-bezier(.4,0,.2,1) forwards}
+.slide.out.toR{animation:outR .55s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes inR{from{transform:translateX(100%)}to{transform:none}}
+@keyframes inL{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes outL{from{transform:none}to{transform:translateX(-100%)}}
+@keyframes outR{from{transform:none}to{transform:translateX(100%)}}
+.layer{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.layer img{width:100%;height:100%;max-width:none;pointer-events:none}
+.hs{position:absolute;border:0;padding:0;margin:0;background:transparent;border-radius:3px;cursor:default;transition:background .12s,box-shadow .12s}
+.hs:hover{background:rgba(255,236,0,.16);box-shadow:0 0 0 1px rgba(255,236,0,.5)}
+.hs.sel{background:rgba(255,236,0,.32);box-shadow:0 0 0 1px rgba(255,236,0,.75)}
+.scan{position:absolute;z-index:4;pointer-events:none;overflow:hidden;border-radius:3px;opacity:0}
+.scan::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent)}
+.scan.go{opacity:1}.scan.go::after{animation:scan .28s linear forwards}
+@keyframes scan{to{left:100%}}
+.keys{position:absolute;z-index:5;pointer-events:none;opacity:0;transition:opacity .2s;font:600 12px/1 "Segoe UI",sans-serif;color:#fff;background:rgba(20,20,20,.88);border-radius:4px;padding:5px 7px;white-space:nowrap}
+.keys.on{opacity:1}
+.keys.down{background:var(--tomato)}
+.ghint{position:absolute;z-index:5;left:14px;top:14px;font-size:13px;color:#e4e4e7;background:rgba(10,10,10,.72);padding:6px 11px;border-radius:6px;pointer-events:none;transition:opacity .4s}
+.gtabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.gtabs button{position:relative;overflow:hidden;background:transparent;border:1px solid #26262b;color:var(--muted);font:inherit;font-size:14px;padding:7px 14px;border-radius:8px;cursor:pointer}
+.gtabs button:hover{color:#fff}
+.gtabs button.on{color:#fff;border-color:#3a3a40;background:rgba(255,255,255,.04)}
+.gtabs button i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--tomato)}
+.gtabs button.on i{animation:prog 9s linear forwards}
+.gamewrap.hold .gtabs button.on i{animation-play-state:paused}
+@keyframes prog{to{width:100%}}
+
+/* the game has no frame: the edges dissolve into the page (like a background), letterboxed shots get a blurred fill */
+.game{border-radius:0;box-shadow:none;background:transparent;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+.slide .bd{position:absolute;inset:-6%;width:112%;height:112%;max-width:none;object-fit:cover;filter:blur(36px) brightness(.42) saturate(1.15);pointer-events:none}
+/* wide screens: text on the left, the game fills the rest up to the window edge and fades out under the text */
+@media (min-width:1000px){
+  .hero{text-align:left;padding:96px 0 40px}
+  .hero>.wrap:first-child{display:grid;grid-template-columns:400px 1fr;grid-template-rows:1fr auto auto auto 1fr;column-gap:40px;align-content:center}
+  .hero>.wrap:first-child>*:not(.gamewrap){grid-column:1;position:relative;z-index:2}
+  .hero>.wrap:first-child>h1{grid-row:2}.hero p.lead{grid-row:3}.hero .getbox{grid-row:4;justify-self:start}
+  .hero h1{font-size:52px;margin:0 0 18px;align-self:end}
+  .hero h1,.hero p.lead{text-shadow:0 2px 18px rgba(0,0,0,.8)}
+  .hero p.lead{margin:0 0 26px}
+  .ghint{left:50%;top:6%;transform:translateX(-50%)}
+  .gamewrap{grid-column:1/3;grid-row:1/span 5;align-self:center;margin:0 calc(-1*(100vw - min(100vw,1200px))/2 - 28px) 0 230px;max-width:none}
+  .gamewrap .game{-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 24%),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 2%,#000 24%),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+  /* the game list sits in the middle of the window, not of the picture */
+  .gtabs{width:100vw;margin-left:calc(-1*((100vw - min(100vw,1200px))/2 + 258px))}
+}
+
+/* replica of the CatchUp pop-up (Views/PopupWindow.cs, dark theme): 440x420 card, sizes as in the app, scaled by zoom */
+.pop{position:absolute;z-index:8;left:0;top:0;opacity:0;transform:scale(.01);pointer-events:none;visibility:hidden}
+.pop.on{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:transform .3s cubic-bezier(.1,.9,.2,1),opacity .05s}
+.pop.closing{visibility:visible;opacity:0;transform:scale(.045);transition:transform .2s cubic-bezier(.7,0,1,.5),opacity .06s linear .14s}
+.pop .card{position:relative;width:440px;height:420px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:14px 12px 12px 20px;
+  background:#2c2c2c;color:#fff;border:1px solid rgba(0,0,0,.2);border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.3);
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;line-height:1.33;cursor:default}
+.pop .head{display:flex;align-items:flex-start}
+.pop .pw{flex:1;margin-right:8px;font-size:22px;font-weight:600;line-height:1.3;color:#ff7a60}
+.pop .save{display:flex;align-items:center;gap:6px;padding:2px 6px 4px 8px;border-radius:4px;font-size:12px;cursor:pointer;flex:none}
+.pop .save span{opacity:.85}
+.pop .save:hover,.pop .x:hover{background:rgba(255,255,255,.06)}
+.pop .ribbon{width:14px;height:20px;overflow:visible}
+.pop .ribbon path{fill:transparent;stroke:#e0442c;stroke-width:1.5;stroke-linejoin:round}
+.pop.saved .ribbon path{fill:#e0442c}
+.pop.saved .save{cursor:default;background:none}
+.pop.saved .ribbon{animation:rpop .32s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rpop{40%{transform:scale(1.3)}}
+.pop .x{display:grid;place-items:center;margin-left:2px;padding:6px 8px;border-radius:4px;cursor:pointer;flex:none}
+.pop .x svg{width:12px;height:12px}.pop .x path{stroke:#fff;stroke-width:1.1;fill:none}
+.pop .body{flex:1;min-height:0;overflow:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:#5a5a5a transparent}
+.pop .sec{display:flex;align-items:center;gap:10px;margin-bottom:4px;font-size:15px}
+.pop .sec span{opacity:.75}.pop .sec i{flex:1;height:1px;background:rgba(128,128,128,.25)}
+.pop .defs{margin-left:12px;display:flex;flex-direction:column;gap:12px}
+.pop .dn{font-size:11px;opacity:.6;margin-bottom:2px}
+.pop .art{font-size:14px;white-space:pre-wrap}
+.pop .art+.art{margin-top:2px}
+.pop .ctx{margin-right:8px;padding:5px 8px;border-radius:6px;border:1px solid rgba(128,128,128,.15);background:rgba(128,128,128,.04);max-height:70px;overflow:auto;display:flex;flex-wrap:wrap}
+.pop .ctx span{padding:1px 1px;border-radius:2px;font-size:13px;font-style:italic;opacity:.8}
+.pop .ctx span.hl{background:rgba(255,255,0,.4);font-style:normal;opacity:1}
+.pop .meta{font-size:11px;opacity:.55}
+.pop .tom{position:absolute;width:46px;height:46px;top:390px;transform:translateY(28px)}
+.pop.on .tom{animation:peek .38s cubic-bezier(.2,1.4,.4,1) .22s forwards}
+@keyframes peek{to{transform:none}}
+.pop .tom img{width:46px;height:46px;display:block}
+.pop .tom i{position:absolute;top:18.5px;width:17.5px;height:15.2px;border-radius:50%;overflow:hidden}
+.pop .tom i.l{left:2.9px}.pop .tom i.r{left:26px}
+.pop .tom b{position:absolute;top:50%;left:-6px;width:3.6px;height:27.6px;background:rgba(255,255,255,.94);transform:translate(-50%,-50%) rotate(-33deg)}
+.pop .tom b.t{width:1.4px;margin-left:-4.2px}
+.pop.on .tom b{animation:glint 4s 1.3s infinite}
+.pop.on .tom i.r b{animation-delay:1.41s}
+@keyframes glint{0%{left:-6px;animation-timing-function:cubic-bezier(.4,0,.2,1)}13%,100%{left:23.5px}}
+
+.stats{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:34px 56px;text-align:center;margin-top:46px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08)}
+.stat b{display:block;font-size:22px;font-weight:700}
+.stat span{color:var(--muted);font-size:13px}
+
+/* ===== sections ===== */
+section{padding:110px 0;position:relative}
+section h2{font-size:42px;line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+section .intro{color:#c4c4cc;font-size:19px;max-width:640px;margin:0 0 44px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--line);padding-top:30px}
+.step .n{font-size:15px;color:var(--dim);margin-bottom:10px}
+.step h3{margin:0 0 8px;font-size:21px}
+.step p{margin:0;color:var(--muted);font-size:16px}
+
+/* split blocks */
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.split.rev > :first-child{order:2}
+.checks{list-style:none;padding:0;margin:26px 0 0}
+.checks li{position:relative;padding-left:20px;margin:10px 0;color:#e4e4e7}
+.checks li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:2px;background:var(--tomato)}
+
+/* placeholders for real screenshots still to be recorded */
+.ph{position:relative;border:2px dashed #3f3f46;border-radius:var(--radius);background:repeating-linear-gradient(135deg,#141416 0 14px,#17171a 14px 28px);display:grid;place-items:center;text-align:center;color:#a1a1aa;font-size:14px;padding:24px}
+.ph b{display:block;color:#e4e4e7;font-size:15px;margin-bottom:4px}
+.clip{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);background:#000;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.devices{position:relative;height:460px}
+.devices .desk{position:absolute;left:0;top:0;width:86%;height:auto;border-radius:10px;border:1px solid #3a3a3f;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.devices .phone{position:absolute;right:0;bottom:0;width:190px;height:auto;border-radius:32px;border:6px solid #0b0b0c;outline:2px solid #4a4a50;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+@media (max-width:640px){.devices{height:min(78vw,330px)}.devices .phone{width:30%;border-width:4px;border-radius:20px}}
+/* Anki block on wide screens: narrow text column, the PC window large with the iPhone in front of it on the left */
+@media (min-width:1000px){
+  #anki .wrap{max-width:1500px}
+  #anki .split{grid-template-columns:360px 1fr;gap:56px}
+  #anki .devices{height:620px}
+  #anki .devices .desk{width:calc(100% - 120px);max-width:900px;left:120px;top:0}
+  #anki .devices .phone{width:250px;left:0;right:auto;bottom:0;border-radius:38px;border-width:7px}
+}
+.media{border-radius:var(--radius);overflow:hidden;border:1px solid #2c2c31;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.feature{border-top:1px solid var(--line);padding:24px 0 30px}
+.feature h3{margin:0 0 8px;font-size:19px}
+.feature p{margin:0;color:var(--muted);font-size:16px}
+
+/* languages */
+/* languages: heading on the left, flag pills on the right */
+.langblock{display:grid;grid-template-columns:380px 1fr;gap:60px;align-items:start}
+.langblock h2{font-size:48px;margin:0}
+.langs{display:flex;flex-wrap:wrap;gap:12px 10px}
+.lang{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid #2a2a30;border-radius:999px;padding:6px 18px 6px 6px;font-size:18px;white-space:nowrap}
+.lang svg{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.lang i{font-style:normal;color:var(--muted);font-size:13px;margin-left:2px}
+
+/* free */
+.free{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:start}
+.free .freeline{grid-column:1/-1;margin:0;font-weight:400;color:#c4c4cc}.free .freeline b{font-weight:700;color:#fff}
+.free .price{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.free ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.free li{position:relative;padding-left:20px;color:#e4e4e7}
+.free li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:2px;background:var(--tomato)}
+
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid #26262b}
+summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:600;font-size:19px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:12px}
+details p{margin:0 0 22px;color:#c4c4cc}
+
+.cta{text-align:center;padding:120px 0 130px;overflow:hidden}
+/* the end of the page (steps, download, footer) kept close together */
+.stepsec{padding:70px 0 0}
+.stepsec + .cta{padding:56px 0 44px}
+.cta .stats{margin-top:30px}
+body>footer{padding:22px 0}
+/* mascot with the same glasses glint as the app pop-up (PopupWindow.BuildShine, scaled from 46 to 150 px) */
+.mascotbox{position:relative;width:150px;height:150px;margin:0 auto 26px;animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.mascotbox img{width:150px;height:150px}
+.shine{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(site/lens-mask.png) 0 0/100% 100% no-repeat;mask:url(site/lens-mask.png) 0 0/100% 100% no-repeat}
+.lens{position:absolute;top:44px;width:56px;height:56px;overflow:hidden;pointer-events:none}
+.lens.l{left:12.5px}.lens.r{left:82.7px}
+.lens i{position:absolute;top:-17px;height:90px;background:rgba(255,255,255,.94);transform-origin:50% 50%}
+.lens i.wide{width:11.7px;animation:shineWide 4s infinite 1s}
+.lens i.thin{width:4.6px;animation:shineThin 4s infinite 1s}
+.lens.r i{animation-delay:1.11s}
+@keyframes shineWide{0%{transform:translateX(-25.5px) rotate(-33deg);animation-timing-function:cubic-bezier(.4,0,.2,1)}13%,100%{transform:translateX(65px) rotate(-33deg)}}
+@keyframes shineThin{0%{transform:translateX(-35.6px) rotate(-33deg);animation-timing-function:cubic-bezier(.4,0,.2,1)}13%,100%{transform:translateX(55px) rotate(-33deg)}}
+.cta h2{font-size:46px}
+footer{border-top:1px solid #1f1f22;padding:30px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.slide,.lens i,.mascotbox{animation:none!important}.gtabs button.on i{animation-duration:16s}.lens{display:none}}
+
+@media (max-width:980px){
+  nav.links{display:none}
+  .hero{padding-top:90px}
+  .hero h1{font-size:42px}
+  .gamewrap{margin-top:36px}
+  .ghint{font-size:11px;left:8px;top:8px;padding:4px 8px;transform:none}
+  .split,.free{grid-template-columns:1fr;gap:40px}
+  .split.rev > :first-child{order:0}
+  .steps,.features{grid-template-columns:1fr;gap:34px}
+  .langblock{grid-template-columns:1fr;gap:26px}.langblock h2{font-size:36px}.langs{gap:8px}.lang{font-size:15px;gap:8px;padding:5px 14px 5px 5px}.lang svg{width:26px;height:26px}.features{gap:0}
+  .steps::before{display:none}
+  .free ul{grid-template-columns:1fr}
+  section h2{font-size:36px}
+  header .btn.small{display:none}
+}
+.slide:has(img[alt="Deltarune"]) .bd{display:none}
+
+.slide .layer:has(img[alt="Deltarune"]){-webkit-mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+.fzv{position:relative}
+.fzv .clip{background:#000}
+@media (min-width:1000px){
+  #freeze{overflow:hidden}
+  #freeze .split{grid-template-columns:400px 1fr;gap:0}
+  #freeze .split > *{grid-row:1}
+  #freeze .split > div:first-child{grid-column:1;order:0;position:relative;z-index:2}
+  #freeze .split > div:first-child h2,#freeze .split > div:first-child p,#freeze .split > div:first-child li{text-shadow:0 2px 18px rgba(0,0,0,.8)}
+  #freeze .fzv{grid-column:1/3;order:0;margin:0 calc(-1*(100vw - min(100vw,1200px))/2 - 28px) 0 230px;}
+  #freeze .fzv::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(90deg,var(--bg) 2%,rgba(18,12,12,0) 24%,rgba(18,12,12,0) 86%,var(--bg)),linear-gradient(var(--bg),rgba(18,12,12,0) 3%,rgba(18,12,12,0) 97%,var(--bg))}
+  #freeze .fzv .clip{border-radius:0;box-shadow:none}
+}.brand .bw i{display:inline-block;font-style:normal}
+.brand .bw.play i{animation:bwHop .62s cubic-bezier(.3,0,.3,1) both;animation-delay:calc(var(--i)*.07s)}
+@keyframes bwHop{0%{transform:none;color:inherit}30%{transform:translateY(-9px);color:var(--c)}60%{transform:translateY(0);color:var(--c)}80%{transform:translateY(-2px)}100%{transform:none;color:inherit}}
+@media (prefers-reduced-motion:reduce){.brand .bw.play i{animation:none}}
+/* download buttons: on hover the Windows logo drops out and a bouncing download arrow comes in */
+.btn .ic{position:relative;width:18px;height:18px;flex:none;overflow:hidden}
+.btn .ic svg{position:absolute;inset:0;width:18px;height:18px;transition:transform .25s}
+.btn .ic .ar{transform:translateY(-120%)}
+.btn:hover .ic .win{transform:translateY(120%)}
+.btn:hover .ic .ar{transform:none;animation:dlArrow .9s .25s ease-in-out infinite}
+@keyframes dlArrow{50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.btn:hover .ic .ar{animation:none}}
+/* thrown tomato on download click */
+.tfly{position:fixed;left:0;top:0;z-index:200;pointer-events:none;will-change:transform,filter}
+.tsplat{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(0,0,0,.6))}
+.tbit{position:fixed;left:0;top:0;z-index:199;pointer-events:none;border-radius:50%}
+/* ===== theme: warm night, red glow ===== */
+:root{--bg:#120c0c;--bg2:#191111;--card:#211616;--line:#352323;--text:#fbf1f0;--muted:#c4a9a7;--dim:#8c6f6d;--tomato:#e8282c;--tomato2:#ff5a52;font-family:Onest,"Segoe UI",sans-serif}
+body{background:radial-gradient(1200px 700px at 75% 0%,rgba(230,30,40,.17),transparent 60%),var(--bg)}
+h1,h2,h3,summary,.free .price{font-family:Unbounded,"Segoe UI",sans-serif;letter-spacing:-.02em}
+.brand{font-family:"Jersey 10",monospace;font-weight:400;letter-spacing:.01em;font-size:30px;gap:10px}
+.kbd{font-family:"Jersey 10",monospace;font-weight:400;font-size:30px;letter-spacing:.02em;color:#5fd36a;line-height:0;vertical-align:baseline}
+.keys{font-family:"Jersey 10",monospace;font-weight:400;font-size:30px;line-height:.8;color:#5fd36a}.keys.down{background:#5fd36a;color:#0c140c}
+.hero h1{font-weight:700;font-size:50px !important}
+section h2{font-weight:600;font-size:38px}
+.cta{background:radial-gradient(800px 420px at 50% 100%,rgba(230,30,40,.22),transparent 70%)}
+.btn{border-radius:999px;background:linear-gradient(135deg,#f0383a,#c8141c);box-shadow:0 10px 30px -10px rgba(230,25,35,.85)}
+.btn:hover{background:linear-gradient(135deg,#ff4447,#d81a22);box-shadow:0 16px 36px -12px rgba(235,30,40,.95)}
+.btn.small{box-shadow:none}
+.btn.light{background:#fff;color:#111;box-shadow:0 10px 30px -12px rgba(255,255,255,.35)}
+.lang{background:#211616;border-color:#3a2626}
+header.solid{background:rgba(18,12,12,.85);border-color:#2a1c1c}
+details{border-color:#352323}
+footer{border-color:#2a1c1c}</style>
+</head>
+<body>
+<script>
+  (function(){var s=null;try{s=localStorage.getItem('lang');}catch(e){}var ru=s?s==='ru':/^(ru|uk|be|kk)/i.test(navigator.language||'');if(ru){document.documentElement.classList.add('ru');document.documentElement.lang='ru';}})();
+</script>
+
+<header id="top">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="bm"><img src="catchup-mascot.png" alt=""><span class="shine"><span class="lens l"><i class="wide"></i><i class="thin"></i></span><span class="lens r"><i class="wide"></i><i class="thin"></i></span></span></span><span class="bw" aria-label="CatchUp"><i style="--i:0;--c:#ff4a45">C</i><i style="--i:1;--c:#ff8a3d">a</i><i style="--i:2;--c:#ffd84d">t</i><i style="--i:3;--c:#7be37b">c</i><i style="--i:4;--c:#5fd3ff">h</i><i style="--i:5;--c:#9b8cff">U</i><i style="--i:6;--c:#ff6fb5">p</i></span></a>
+    <nav class="links">
+      <a href="#how"><span lang="en">How it works</span><span lang="ru">Как работает</span></a>
+      <a href="#anki">Anki</a>
+      <a href="#features"><span lang="en">Features</span><span lang="ru">Возможности</span></a>
+      <a href="#faq"><span lang="en">FAQ</span><span lang="ru">Вопросы</span></a>
+      <a href="docs/"><span lang="en">Docs</span><span lang="ru">Документация</span></a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="langsw" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+    <a class="btn small light dl" href="https://github.com/Lskate/CatchUp/releases/latest"><span lang="en">Download</span><span lang="ru">Скачать</span></a>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO: a real game frame with a subtitle you can look up ===== -->
+<section class="hero">
+  <div class="wrap">
+      <h1><span lang="en">Catch up on every word in the game</span><span lang="ru">Переводи слова прямо в игре</span></h1>
+      <p class="lead">
+        <span lang="en">Point at a word and press <span class="kbd">Alt+Q</span>. CatchUp reads it off the screen and shows the translation on top of the game. One more click and the word is in Anki.</span>
+        <span lang="ru">Наведи на слово и нажми <span class="kbd">Alt+Q</span>. CatchUp прочитает его с экрана и покажет перевод поверх игры. Ещё один клик, и слово уже в Anki.</span>
+      </p>
+      <div class="getbox">
+      <a class="btn dl" href="https://github.com/Lskate/CatchUp/releases/latest">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
+        <span lang="en">Download for free</span><span lang="ru">Скачать бесплатно</span>
+      </a>
+      <div class="sub"><span class="ver"></span><span lang="en">beta · Windows 10 and newer</span><span lang="ru">бета · Windows 10 и новее</span></div>
+      </div>
+
+    <div class="gamewrap" id="gamewrap">
+      <div class="game" id="game">
+        <div class="scan" id="scan"></div>
+        <div class="keys" id="keys">Alt+Q</div>
+        <div class="ghint" id="ghint"><span lang="en">Click any word in the game text</span><span lang="ru">Кликни по любому слову в тексте игры</span></div>
+      </div>
+      <div class="pop" id="pop" role="dialog" aria-label="CatchUp pop-up"><div class="card" id="pcard">
+        <div class="head">
+          <div class="pw" id="pw"></div>
+          <div class="save" id="psave"><span id="psavel"></span><svg class="ribbon" viewBox="0 0 14 20"><path d="M.75 .75H13.25V19.25L7 14.75 .75 19.25Z"/></svg></div>
+          <div class="x" id="px"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1 1 11"/></svg></div>
+        </div>
+        <div class="body" id="pbody"></div>
+        <div class="ctx" id="pctx"></div>
+        <div class="meta" id="pmeta"></div>
+        <div class="tom" id="ptom"><img src="site/tomato.png" alt=""><i class="l"><b></b><b class="t"></b></i><i class="r"><b></b><b class="t"></b></i></div>
+      </div></div>
+      <div class="gtabs" id="gtabs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW ===== -->
+<section id="how">
+  <div class="wrap">
+    <h2 class="reveal"><span lang="en">From on-screen text to an Anki card in one click</span><span lang="ru">От текста на экране до карточки Anki — одним нажатием</span></h2>
+    <p class="intro reveal"><span lang="en">CatchUp recognizes words right on your screen, so there's no need to copy text or type it in by hand. Save words from games, subtitles, visual novels and PDFs.</span><span lang="ru">CatchUp распознаёт слова прямо с экрана, поэтому вам не нужно копировать текст или искать его вручную. Сохраняйте слова из игр, субтитров, визуальных новелл и PDF.</span></p>
+  </div>
+</section>
+
+<!-- ===== ANKI ===== -->
+<section id="anki" style="background:var(--bg2)">
+  <div class="wrap split">
+    <div>
+      <h2 class="reveal"><span lang="en">Anki cards are created automatically</span><span lang="ru">Карточки Anki создаются автоматически</span></h2>
+      <p class="intro reveal" style="margin-bottom:0"><span lang="en">Context, translation, audio and a screenshot of the scene are added for you. Your cards are available on both your computer and your phone.</span><span lang="ru">Контекст, перевод, озвучка и скриншот сцены добавляются автоматически. Все карточки доступны на компьютере и телефоне.</span></p>
+    </div>
+    <div class="devices reveal">
+      <img class="desk" src="site/anki-desk.jpg" width="1120" height="760" loading="lazy" alt="A CatchUp card for 心配 in Anki on the PC">
+      <img class="phone" src="site/anki-iphone.jpg" width="780" height="1688" loading="lazy" alt="The same card in AnkiMobile on iPhone">
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FREEZE ===== -->
+<section id="freeze">
+  <div class="wrap split rev">
+    <div>
+      <h2 class="reveal"><span lang="en">Freeze frame for games without a cursor</span><span lang="ru">Стоп-кадр для игр без курсора</span></h2>
+      <p class="intro reveal" style="margin-bottom:0"><span lang="en">Press <span class="kbd">Alt+Shift+R</span> to pause the game and open the current frame with a regular cursor. Take your time selecting and saving words, then press <span class="kbd">Esc</span> to keep playing.</span><span lang="ru">Нажмите <span class="kbd">Alt+Shift+R</span>, чтобы остановить игру и открыть текущий кадр с обычным курсором. Спокойно выделяйте и сохраняйте слова, а затем нажмите <span class="kbd">Esc</span>, чтобы продолжить игру.</span></p>
+      <ul class="checks reveal">
+        <li><span lang="en">Set your own pause key, or turn pausing off for online games</span><span lang="ru">Настройте клавишу паузы или отключите функцию для онлайн-игр</span></li>
+        <li><span lang="en">CatchUp doesn't inject anything into the game, and there's nothing extra to install</span><span lang="ru">CatchUp не внедряется в игру, устанавливать дополнительно ничего не нужно</span></li>
+      </ul>
+    </div>
+    <div class="fzv reveal"><video class="clip" src="site/freeze-frame-gt.mp4" poster="site/freeze-frame-gt.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Freeze frame in Ghost of Tsushima"></video></div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section id="features" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="reveal"><span lang="en">What else can it do?</span><span lang="ru">Что ещё умеет?</span></h2>
+    <p class="intro reveal"><span lang="en">CatchUp was made for games, but it works in any window.</span><span lang="ru">CatchUp делали для игр, но он работает в любом окне.</span></p>
+    <div class="features">
+      <div class="feature reveal"><h3><span lang="en">Works with your games</span><span lang="ru">Видит игры</span></h3><p><span lang="en">DirectX and Vulkan games in borderless windowed mode. It captures the window the way screen recording does.</span><span lang="ru">DirectX- и Vulkan-игры в оконном режиме без рамки. Снимает окно так же, как запись экрана.</span></p></div>
+      <div class="feature reveal"><h3><span lang="en">Works with movies</span><span lang="ru">Видит фильмы</span></h3><p><span lang="en">Subtitles in video players and the browser. Pause the film, point at a word and press <span class="kbd">Alt+Q</span>.</span><span lang="ru">Субтитры в видеоплеерах и браузере. Поставь фильм на паузу, наведи на слово и нажми <span class="kbd">Alt+Q</span>.</span></p></div>
+      <div class="feature reveal"><h3><span lang="en">Meaning in context</span><span lang="ru">Смысл по контексту</span></h3><p><span lang="en">Gemini explains the word in this sentence and understands idioms like "kick the bucket". Optional, with your own free key.</span><span lang="ru">Gemini объясняет слово в этом предложении и понимает идиомы. По желанию, со своим бесплатным ключом.</span></p></div>
+      <div class="feature reveal"><h3><span lang="en">Your data stays on your PC</span><span lang="ru">Данные остаются у тебя</span></h3><p><span lang="en">Words and settings are stored locally, and your key is encrypted by Windows. No accounts, no telemetry.</span><span lang="ru">Слова и настройки хранятся на компьютере, ключ шифрует Windows. Без аккаунтов и телеметрии.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LANGUAGES ===== -->
+<section style="padding-bottom:56px">
+  <div class="wrap langblock">
+    <h2 class="reveal"><span lang="en">Learn any language you choose</span><span lang="ru">Учи любой язык, который выберешь</span></h2>
+    <div class="langs reveal">
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="30" height="30" fill="#012169"/><path d="M0 0L30 30M30 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L30 30M30 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M15 0v30M0 15h30" stroke="#fff" stroke-width="10"/><path d="M15 0v30M0 15h30" stroke="#C8102E" stroke-width="6"/></svg>English</span>
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="30" height="10" fill="#000"/><rect y="10" width="30" height="10" fill="#DD0000"/><rect y="20" width="30" height="10" fill="#FFCE00"/></svg>Deutsch</span>
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="10" height="30" fill="#0055A4"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#EF4135"/></svg>Français</span>
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="30" height="30" fill="#AA151B"/><rect y="7.5" width="30" height="15" fill="#F1BF00"/></svg>Español</span>
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="10" height="30" fill="#009246"/><rect x="10" width="10" height="30" fill="#fff"/><rect x="20" width="10" height="30" fill="#CE2B37"/></svg>Italiano</span>
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="30" height="30" fill="#FF0000"/><rect width="12" height="30" fill="#006600"/><circle cx="12" cy="15" r="5" fill="none" stroke="#FFCC00" stroke-width="2.2"/><path d="M10 12.5h4v4a2 2 0 0 1-4 0z" fill="#fff" stroke="#FF0000" stroke-width=".8"/></svg>Português</span>
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="30" height="15" fill="#fff"/><rect y="15" width="30" height="15" fill="#DC143C"/></svg>Polski</span>
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#0039A6"/><rect y="20" width="30" height="10" fill="#D52B1E"/></svg>Русский</span>
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="30" height="15" fill="#0057B7"/><rect y="15" width="30" height="15" fill="#FFD700"/></svg>Українська</span>
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="30" height="30" fill="#fff"/><circle cx="15" cy="15" r="7" fill="#BC002D"/></svg>日本語</span>
+      <span class="lang"><svg viewBox="0 0 30 30"><rect width="30" height="10" fill="#C6363C"/><rect y="10" width="30" height="10" fill="#0C4076"/><rect y="20" width="30" height="10" fill="#fff"/></svg>Srpski / Српски <i>beta</i></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FREE ===== -->
+<section id="price" style="padding-top:0">
+  <div class="wrap">
+    <div class="free reveal">
+      <h2 class="freeline"><span lang="en"><b>Free</b>, with unlimited words and one-click Anki sync</span><span lang="ru"><b>Бесплатно</b>, сколько угодно слов и синхронизация с Anki в один клик</span></h2>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2 class="reveal"><span lang="en">Questions</span><span lang="ru">Вопросы</span></h2>
+    <div class="faq reveal">
+      <details><summary><span lang="en">Which games does it work with?</span><span lang="ru">В каких играх работает?</span></summary>
+        <p><span lang="en">Any game you can run in borderless windowed mode: DirectX 11/12, Vulkan, OpenGL. Also browsers, video players, PDF readers and other apps.</span><span lang="ru">В любой игре, которую можно запустить в оконном режиме без рамки: DirectX 11/12, Vulkan, OpenGL. А ещё в браузерах, видеоплеерах, PDF и других программах.</span></p></details>
+      <details><summary><span lang="en">Is it safe with anti-cheat?</span><span lang="ru">Безопасно ли с античитом?</span></summary>
+        <p><span lang="en">CatchUp doesn't inject anything into the game or read its memory. It only takes a picture of the window, the same way OBS or Discord streaming does.</span><span lang="ru">CatchUp ничего не внедряет в игру и не читает её память. Он только снимает окно, так же как OBS или трансляция в Discord.</span></p></details>
+      <details><summary><span lang="en">Does it work in exclusive fullscreen?</span><span lang="ru">Работает в полноэкранном режиме?</span></summary>
+        <p><span lang="en">In exclusive fullscreen the capture can be black. Switch the game to borderless windowed mode instead; it looks the same.</span><span lang="ru">В эксклюзивном полноэкранном режиме снимок может быть чёрным. Переключи игру в «оконный без рамки», выглядит так же.</span></p></details>
+      <details><summary><span lang="en">Does it work offline?</span><span lang="ru">Работает без интернета?</span></summary>
+        <p><span lang="en">Yes. Text recognition and dictionaries work offline. Only the optional Gemini explanations and AnkiWeb sync need an internet connection.</span><span lang="ru">Да. Распознавание и словари работают офлайн. Интернет нужен только для Gemini и синхронизации Anki.</span></p></details>
+      <details><summary><span lang="en">Do I need Anki?</span><span lang="ru">Обязательно ли Anki?</span></summary>
+        <p><span lang="en">No. Your words are always saved in "My words". If you use Anki, the setup wizard helps you add the AnkiConnect add-on.</span><span lang="ru">Нет. Слова в любом случае сохраняются в «Мои слова». Если пользуешься Anki, мастер поможет поставить дополнение AnkiConnect.</span></p></details>
+      <details><summary><span lang="en">Windows warns about an "unknown publisher"</span><span lang="ru">Windows пишет «неизвестный издатель»</span></summary>
+        <p><span lang="en">The app isn't signed with a paid code-signing certificate yet. Click "More info" → "Run anyway". SHA-256 checksums are listed in every release.</span><span lang="ru">У программы пока нет платного сертификата подписи. Нажми «Подробнее» → «Выполнить в любом случае». Контрольные суммы SHA-256 есть в каждом релизе.</span></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEPS (after the questions) ===== -->
+<section class="stepsec">
+  <div class="wrap">
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div>
+        <h3><span lang="en">Point at a word</span><span lang="ru">Наведи на слово</span></h3>
+        <p><span lang="en">Works in any window. To grab a whole phrase, hold <span class="kbd">Alt</span> and move the cursor across the words.</span><span lang="ru">В любом окне. Чтобы взять целую фразу, зажми <span class="kbd">Alt</span> и проведи по словам.</span></p></div>
+      <div class="step reveal"><div class="n">2</div>
+        <h3><span lang="en">Press <span class="kbd">Alt+Q</span></span><span lang="ru">Нажми <span class="kbd">Alt+Q</span></span></h3>
+        <p><span lang="en">You'll see the dictionary form and its meanings. Add a free Gemini key to also see what the word means in this sentence.</span><span lang="ru">Появятся начальная форма и значения. С бесплатным ключом Gemini ещё и смысл слова в этом предложении.</span></p></div>
+      <div class="step reveal"><div class="n">3</div>
+        <h3><span lang="en">Save it</span><span lang="ru">Сохрани</span></h3>
+        <p><span lang="en">The word goes to Anki with the sentence, a screenshot and audio, and syncs to your phone.</span><span lang="ru">Слово уходит в Anki с предложением, скриншотом и озвучкой и синхронизируется с телефоном.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="mascotbox"><img src="catchup-mascot.png" alt=""><div class="shine"><div class="lens l"><i class="wide"></i><i class="thin"></i></div><div class="lens r"><i class="wide"></i><i class="thin"></i></div></div></div>
+    <h2><span lang="en">Try it in your game</span><span lang="ru">Попробуй в своей игре</span></h2>
+    <p class="intro" style="margin:0 auto 32px"><span lang="en">Setup takes a couple of minutes.</span><span lang="ru">Настройка занимает пару минут.</span></p>
+    <a class="btn dl" href="https://github.com/Lskate/CatchUp/releases/latest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span lang="en">Download for Windows</span><span lang="ru">Скачать для Windows</span></a>
+    <div style="margin-top:16px;font-size:15px"><a href="https://github.com/Lskate/CatchUp/releases/latest"><span lang="en">Portable version and release notes</span><span lang="ru">Портативная версия и описание релиза</span></a></div>
+    <div class="stats">
+      <div class="stat"><b>$0</b><span lang="en">free, no Pro version</span><span lang="ru">бесплатно, без Pro-версии</span></div>
+      <div class="stat"><b>Windows 10+</b><span lang="en">x64, everything included</span><span lang="ru">x64, всё уже внутри</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lskate · CatchUp</span>
+    <a href="docs/"><span lang="en">Docs</span><span lang="ru">Документация</span></a>
+    <a href="docs/changelog/"><span lang="en">Release notes</span><span lang="ru">Что нового</span></a>
+    <a href="https://github.com/Lskate/CatchUp">GitHub</a>
+    <a href="https://github.com/Lskate/CatchUp/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить о проблеме</span></a>
+    <span class="spacer"></span>
+    <span><span lang="en">CatchUp is in beta. Things may change or break.</span><span lang="ru">CatchUp в бета-версии: что-то может меняться или ломаться.</span></span>
+  </div>
+</footer>
+
+<script>
+/* Japanese → English entries (JMdict-style glosses, first senses). Key = dictionary form. */
+var JA = {
+  "暇":{r:"ひま",g:[["noun, na-adjective",["free time; spare time; leisure","time (to do something); time off","being idle; having nothing to do"]]]},
+  "な":{g:[["auxiliary",["attributive form of だ (after na-adjectives: 暇な時間 = free time)"]],["particle",["sentence-ending: emphasis; seeking agreement (なんだな = so it's…, huh)"]]]},
+  "時間":{r:"じかん",g:[["noun",["time","hours","period; class; lesson"]]]},
+  "は":{r:"わ",g:[["particle",["topic marker: as for…; speaking of…","contrast marker"]]]},
+  "大抵":{r:"たいてい",g:[["adverb, noun",["usually; generally; mostly; for the most part","probably; most likely"]]]},
+  "アニメ":{g:[["noun",["animation; animated film; cartoon; anime"]]]},
+  "か":{g:[["particle",["or (A か B)","question marker","indicates uncertainty: some-, -ever (の か = whether)"]]]},
+  "ゲーム":{g:[["noun",["game","video game; computer game"]]]},
+  "を":{r:"お",g:[["particle",["indicates the direct object of an action","indicates the place passed through"]]]},
+  "やる":{g:[["Godan verb",["to do; to undertake; to perform; to play (a game)","to send; to dispatch","to give (to someone of lower status)"]]]},
+  "平穏":{r:"へいおん",g:[["noun, na-adjective",["calm; quiet; peaceful; tranquil"]]]},
+  "生活":{r:"せいかつ",g:[["noun, suru verb",["life; living; livelihood","one's daily life; existence"]]]},
+  "が":{g:[["particle",["indicates the subject","but; however; and (joining clauses)"]]]},
+  "送る":{r:"おくる",g:[["Godan verb",["to send (a thing); to dispatch","to see off; to escort","to spend (time); to live one's life; to pass"]]]},
+  "もう":{g:[["adverb",["already; anymore; now","soon; shortly","(emphatic) really; just"]]]},
+  "それで":{g:[["conjunction",["and then; and so; with that","because of that; for that reason"]]]},
+  "満足":{r:"まんぞく",g:[["noun, na-adjective, suru verb",["satisfaction; contentment; gratification","sufficient; enough; adequate"]]]},
+  "なのに":{g:[["conjunction",["although; even though; despite; in spite of"]]]},
+  "彼女":{r:"かのじょ",g:[["pronoun",["she; her"]],["noun",["girlfriend"]]]},
+  "それ":{g:[["pronoun",["that; it (something near the listener or just mentioned)"]]]},
+  "心配":{r:"しんぱい",g:[["noun, na-adjective, suru verb",["worry; concern; anxiety; care"]],["noun, suru verb",["help; aid; looking after"]]]},
+  "する":{g:[["suru verb",["to do; to carry out; to perform","to cause to become; to make (into)","to serve as; to act as"]],["auxiliary",["…している: is doing (ongoing action)","…しない: don't do"]]]},
+  "過ぎる":{r:"すぎる",g:[["Ichidan verb",["to pass through; to go past","to pass (of time); to elapse"]],["suffix",["too (much); overly; excessively"]]]},
+  "節":{r:"ふし",g:[["noun",["joint; knuckle; node","point; part; respect (節がある = there is a tendency to…)","tune; melody"]]]},
+  "ある":{g:[["Godan verb",["to be; to exist; to live (of inanimate things)","to have","to be located"]]]},
+  "あの":{g:[["pre-noun adjectival",["that (over there)"]],["interjection",["say; well; um…"]]]},
+  "後":{r:"あと",g:[["noun, adverb",["after; later; afterwards; since then","remaining; the rest"]]]},
+  "なんて":{g:[["particle",["such as; things like; something like","what (なんて言っていいのか = what to say)"]]]},
+  "言う":{r:"いう",g:[["Godan verb",["to say; to utter; to speak","to call; to name"]]]},
+  "いい":{g:[["i-adjective",["good; excellent; fine; nice","sufficient; enough; OK"]]]},
+  "の":{g:[["particle",["indicates possessive: 's; of","nominalizes a clause: the one; the act of","sentence end: explanation; emphasis (辞めたの = (it's that) I quit)"]]]},
+  "分かる":{r:"わかる",g:[["Godan verb",["to understand; to comprehend; to grasp; to get","to know; to realize; to find out"]],["expression",["わかった: OK; all right; got it"]]]},
+  "そこ":{g:[["pronoun",["there; that place","that point; that moment"]]]},
+  "に":{g:[["particle",["at; in; on (time, place)","to; toward; into","indicates the result of a change (めちゃくちゃにする = make a mess of)"]]]},
+  "あなた":{g:[["pronoun",["you"]]]},
+  "現われる":{r:"あらわれる",g:[["Ichidan verb",["to appear; to come in sight; to show up","to be expressed; to become visible"]]]},
+  "全部":{r:"ぜんぶ",g:[["noun, adverb",["all; entire; whole; altogether; everything"]]]},
+  "めちゃくちゃ":{g:[["na-adjective, noun",["absurd; unreasonable; ridiculous","mess; wreck; ruin (めちゃくちゃにする = to mess up; to ruin)"]],["adverb",["extremely; really; very"]]]},
+  "だから":{g:[["conjunction",["so; therefore; that's why"]]]},
+  "何":{r:"なに・なん",g:[["pronoun",["what","(with a negative) nothing; not anything (何も…ない)"]]]},
+  "も":{g:[["particle",["too; also; as well","even; as much as","(with a negative) not any (何も = nothing)"]]]},
+  "辞める":{r:"やめる",g:[["Ichidan verb",["to resign; to quit; to leave (a job)","to retire"]]]},
+  "彼":{r:"かれ",g:[["pronoun",["he; him"]],["noun",["boyfriend"]]]},
+  "話す":{r:"はなす",g:[["Godan verb",["to talk; to speak; to converse; to chat","to tell; to explain","to speak (a language)"]]]},
+  "置く":{r:"おく",g:[["Godan verb",["to put; to place; to set","…ておく: to do in advance; to do for later","…ておく: to leave as it is"]]]},
+  "べき":{g:[["auxiliary",["should; ought to; must"]]]},
+  "だ":{g:[["copula",["be; is (plain form)","だった: was"]]]},
+  "かも":{g:[["expression",["may; might; perhaps; possibly (short for かもしれない)"]]]},
+  "ね":{g:[["particle",["sentence-ending: right?; isn't it?; you know","softens a request (しないでね = please don't)"]]]},
+  "俺":{r:"おれ",g:[["pronoun",["I; me (rough, masculine)"]]]},
+  "から":{g:[["particle",["from (a place, time, person)","because; since","(俺から言う) by; on the part of"]]]},
+  "引き受ける":{r:"ひきうける",g:[["Ichidan verb",["to undertake; to take on; to accept (a task)","to take charge of; to be responsible for"]]]},
+  "新しい":{r:"あたらしい",g:[["i-adjective",["new; novel","fresh; recent; latest; up-to-date"]]]},
+  "タスク":{g:[["noun",["task"]]]},
+  "シルヴィー":{g:[["proper noun",["Sylvie (character name)"]]]},
+  "代わり":{r:"かわり",g:[["noun",["substitute; replacement; stand-in","proxy; deputy","in exchange (for); in return (for)"]],["expression",["…の代わりに: instead of; in place of"]]]},
+  "ガルテ":{g:[["proper noun",["Garte (character name)"]]]},
+  "と":{g:[["particle",["with; together with","and","quotation (と思う = to think that…)"]]]},
+  "でも":{g:[["conjunction",["but; however; though"]],["particle",["even; …or something"]]]},
+  "お願い":{r:"おねがい",g:[["noun, suru verb",["request; favour (to ask); wish"]],["expression",["please (お願いだから = I'm begging you)"]]]},
+  "銃":{r:"じゅう",g:[["noun",["gun; firearm"]]]},
+  "出す":{r:"だす",g:[["Godan verb",["to take out; to get out","to put out; to reveal; to show","to produce; to bring forth"]]]},
+  "で":{g:[["particle",["at; in (place of action)","by; with (means)","because of (自分のせいで = because of me)","…ないで: without doing; please don't"]]]},
+  "カモメ":{r:"かもめ",g:[["noun",["gull; seagull"]]]},
+  "って":{g:[["particle",["(colloquial) speaking of…; as for…","(colloquial) quotation: they say; you mean"]]]},
+  "事":{r:"こと",g:[["noun",["thing; matter; fact; affair","(なんのことだ) what is it about; what do you mean"]]]},
+  "つまり":{g:[["adverb",["in short; in other words; that is to say","in the end; after all"]]]},
+  "あんた":{g:[["pronoun",["you (casual)"]]]},
+  "せい":{g:[["noun",["result; consequence","fault; blame (俺のせい = my fault)"]]]},
+  "だが":{g:[["conjunction",["but; however; still"]]]},
+  "自分":{r:"じぶん",g:[["pronoun",["oneself; myself; himself; herself"]]]},
+  "思う":{r:"おもう",g:[["Godan verb",["to think; to believe; to consider","to feel; to suppose"]]]},
+  "いる":{g:[["Ichidan verb",["to be (of animate things); to exist","…ている: to be …ing; to have …ed"]]]},
+  "ようだ":{g:[["auxiliary",["seem; appear; look like","like; as if"]]]},
+  "協力":{r:"きょうりょく",g:[["noun, suru verb",["cooperation; collaboration"]]]},
+  "感謝":{r:"かんしゃ",g:[["noun, suru verb",["thanks; gratitude; appreciation"]]]},
+  "元気":{r:"げんき",g:[["noun, na-adjective",["lively; full of spirit; energetic","healthy; well (元気でな = take care)"]]]},
+  "電話":{r:"でんわ",g:[["noun, suru verb",["telephone; phone call"]]]},
+  "切る":{r:"きる",g:[["Godan verb",["to cut; to cut off","to hang up (a phone); to turn off"]]]},
+  "獲得":{r:"かくとく",g:[["noun, suru verb",["acquisition; obtaining; gaining; winning; earning"]]]},
+  "ラウンド":{g:[["noun",["round (of a contest, boxing match, etc.)"]],["proper noun",["K.ラウンド = K. Round (enemy name)"]]]},
+  "猛烈":{r:"もうれつ",g:[["na-adjective, noun",["fierce; violent; vehement; furious; intense"]]]},
+  "シャッフル":{g:[["noun, suru verb",["shuffle; shuffling"]]]},
+  "ダンス":{g:[["noun, suru verb",["dance; dancing"]]]}
+};
+
+/* Screenshots. Each line: [x of the first character, top, bottom, character width, sentence id, words]
+   Words: "text on screen[:dictionary form][@x0-x1]". Coordinates are in the w × h space of the picture. */
+var GAMES = [
+  {name:"Deltarune", img:"site/games/deltarune.png", w:1445, h:1080, fit:"contain", pre:{a:"K."}, demo:"もうれつに", lines:[
+    [224,855,918,61,"a","ラウンド|は|　|もうれつに:猛烈"],
+    [167,922,990,61,"a","シャッフル|ダンス|している:する|。"]]},
+  {name:"Doki Doki Literature Club!", img:"site/games/ddlc.jpg", w:1920, h:1069, fit:"cover", demo:"心配", lines:[
+    [405,893,940,36,"a","暇|な|時間|は|大抵|アニメ|か|ゲーム|を|やって:やる|、|平穏|な|生活|が|送れれば:送る|も:もう"],
+    [407,942,989,36,"a","う:もう|それで|満足|なのに|、|彼女|は|それ|を|心配|し:する|すぎる:過ぎる|節|が|ある|。"]]},
+  {name:"Disco Elysium", img:"site/games/disco.jpg", w:1920, h:1080, fit:"cover", demo:"お願い", side:["s1","y","q","n","v","s2","o1","o2","o3","o4"], lines:[
+    [1296,84,108,22.9,"s1","「|あの|あと:後|、|なんて|言って:言う|いい|の|か|わか:分かる"],
+    [1293,122,146,22.9,"s1","らなかった:分かる|。|そこ|に|あなた|が|現われて:現われる|、"],
+    [1293,159,185,22.9,"s1","全部|めちゃくちゃ|に|した:する|。|だから|何|も|言:言う"],
+    [1292,197,221,22.9,"s1","わずに:言う|辞めた:辞める|の|。|彼|に|話して:話す|おく:置く|べき"],
+    [1291,236,259,22.9,"s1","だった:だ|の|かも|ね|…|」"],
+    [1264,291,310,24,"y","あなた"],
+    [1296,325,349,22.9,"q","「|俺|から|言って:言う|おこう:置く|」|（|引き受ける|）"],
+    [1264,375,400,24,"n","新しい|タスク|:"],
+    [1293,412,437,22.9,"n","シルヴィー|の|代わり|に|ガルテ|と|話せ:話す"],
+    [1264,465,489,24,"v","シルヴィー"],
+    [1296,502,528,22.9,"s2","「|わかった:分かる|。|でも|、|お願い|だから|めちゃ:めちゃくちゃ"],
+    [1293,540,566,22.9,"s2","くちゃ:めちゃくちゃ|に|しないで:する|。|銃|を|出したり:出す|しない:する"],
+    [1293,578,603,22.9,"s2","で|ね|」"],
+    [1320,627,655,22.9,"o1","「|カモメ|って|なん:何|の|こと:事|だ|?|」"],
+    [1320,662,687,22.9,"o2","「|つまり|、|あんた|が|辞めた:辞める|の|は|俺|の|せ:せい"],
+    [1305,700,724,22.9,"o2","い:せい|なんだ:だ|な|?|」"],
+    [1320,733,756,22.9,"o3","「|だが|…|ガルテ|は|自分|の|せい|で|あんた"],
+    [1305,769,793,22.9,"o3","が|辞めた:辞める|と|思って:思う|いた:いる|ようだ|が|」"],
+    [1320,803,829,22.9,"o4","「|わかった:分かる|。|協力|に|感謝する:感謝|。|元気|で"],
+    [1305,841,867,22.9,"o4","な|」|[|電話|を|切る|]"],
+    [795,900,950,39,"c","タスク|獲得|:"],
+    [700,950,985,28.7,"c2","ルヴィー:シルヴィー@696-800|の@800-832|代わり@832-920|に@920-950|ガルテ@950-1048|と@1048-1063|話せ:話す@1063-1122"]]}
+];
+var PUNCT=/^[「」、。…?？:：（）()\[\]［］　 –]+$/;
+GAMES.forEach(function(g){
+  g.text={}; g.words=[];
+  g.lines.forEach(function(l){
+    var x=l[0], s=l[4]; if(g.text[s]==null) g.text[s]=(g.pre&&g.pre[s])||'';
+    l[5].split('|').forEach(function(t){
+      var box=null, m=t.match(/@([\d.]+)-([\d.]+)$/); if(m){ box=[+m[1],+m[2]]; t=t.replace(/@.*$/,''); }
+      var c=t.indexOf(':',1), surf=c>0?t.slice(0,c):t, key=c>0?t.slice(c+1):t, a, e;
+      if(box){ a=box[0]; e=box[1]; } else { a=x; e=x+surf.length*l[3]; x=e; }
+      if(!PUNCT.test(surf)) g.words.push({x0:a,x1:e,y0:l[1],y1:l[2],s:s,surf:surf,key:key,at:g.text[s].length});
+      g.text[s]+=surf;
+    });
+  });
+});
+
+function isRu(){return document.documentElement.classList.contains('ru');}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var wrapEl=document.getElementById('gamewrap'), gameEl=document.getElementById('game'), tabsEl=document.getElementById('gtabs'),
+    pop=document.getElementById('pop'), keys=document.getElementById('keys'), scan=document.getElementById('scan'), ghint=document.getElementById('ghint');
+var card=document.getElementById('pcard'), tom=document.getElementById('ptom');
+var cur=-1, open=null, hover=false, timers=[], demoTimers=[], closeT=0;
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+GAMES.forEach(function(g,gi){
+  var sl=document.createElement('div'); sl.className='slide';
+  var l=document.createElement('div'); l.className='layer';
+  l.innerHTML='<img src="'+g.img+'" alt="'+esc(g.name)+'" draggable="false">';
+  var bd=document.createElement('img'); bd.className='bd'; bd.src=g.img; bd.alt=''; sl.appendChild(bd);
+  g.words.forEach(function(w){
+    var b=document.createElement('button'); b.type='button'; b.className='hs'; b.setAttribute('aria-label',w.surf); b.dataset.s=w.s;
+    b.style.left=(w.x0/g.w*100)+'%'; b.style.top=(w.y0/g.h*100)+'%'; b.style.width=((w.x1-w.x0)/g.w*100)+'%'; b.style.height=((w.y1-w.y0)/g.h*100)+'%';
+    b.addEventListener('click',function(ev){ ev.stopPropagation(); stopDemo(); lookup(g,w,b,ev,false); });
+    l.appendChild(b); w.b=b;
+  });
+  sl.appendChild(l); gameEl.insertBefore(sl,gameEl.firstChild); g.el=sl; g.layer=l;
+  var t=document.createElement('button'); t.type='button'; t.textContent=g.name; t.appendChild(document.createElement('i'));
+  t.onclick=function(){ show(gi,false); }; tabsEl.appendChild(t); g.tab=t;
+  t.querySelector('i').addEventListener('animationend',function(){ if(gi===cur) show((gi+1)%GAMES.length,true); });
+  sl.addEventListener('animationend',function(){ sl.classList.remove('fromR','fromL'); if(sl.classList.contains('out')) sl.classList.remove('out','toL','toR'); });
+});
+
+function layout(){
+  var W=gameEl.clientWidth, H=gameEl.clientHeight;
+  GAMES.forEach(function(g){ var k=(g.fit==='cover'?Math.max:Math.min)(W/g.w,H/g.h); g.layer.style.width=g.w*k+'px'; g.layer.style.height=g.h*k+'px'; });
+  if(open) place(open.b);
+}
+function restart(el,cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+/* auto = the slideshow moved on by itself: then CatchUp is shown at work on one word of the new screenshot.
+   When the visitor picks a game, nothing happens on its own. */
+function show(i,auto){
+  if(i===cur) return; closePop(); stopDemo();
+  var prev=cur>=0?GAMES[cur]:null, g=GAMES[i], fwd=auto||cur<0||i>cur;
+  GAMES.forEach(function(x){ x.tab.classList.toggle('on',x===g); });
+  if(prev){ prev.el.classList.remove('on','fromR','fromL'); prev.el.classList.add('out',fwd?'toL':'toR'); }
+  g.el.classList.remove('out','toL','toR'); g.el.classList.add('on'); if(prev) restart(g.el,fwd?'fromR':'fromL');
+  restart(g.tab,'on'); cur=i;
+  if(auto) demoTimers.push(setTimeout(function(){
+    var w=g.words.filter(function(x){return x.surf===g.demo;})[0]; if(w&&cur===i&&!open) lookup(g,w,w.b,null,true);
+    demoTimers.push(setTimeout(function(){ if(open&&open.demo) closePop(); },5200));
+  },1300));
+}
+function stopDemo(){ demoTimers.forEach(clearTimeout); demoTimers=[]; }
+function hold(){ wrapEl.classList.toggle('hold', hover||!!(open&&!open.demo)); }
+gameEl.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse'){hover=true;hold();} });
+gameEl.addEventListener('pointerleave',function(){ hover=false; hold(); });
+gameEl.addEventListener('click',function(){ stopDemo(); closePop(); });
+
+/* a lookup = point at the word and press Alt+Q: the hotkey, a quick OCR pass over the word, then the pop-up */
+function lookup(g,w,b,ev,demo){
+  timers.forEach(clearTimeout); timers=[];
+  gameEl.querySelectorAll('.hs.sel').forEach(function(x){x.classList.remove('sel');});
+  b.classList.add('sel'); if(!demo) ghint.style.opacity=0;
+  var gr=gameEl.getBoundingClientRect(), r=b.getBoundingClientRect();
+  var px=ev&&ev.clientX?ev.clientX:r.left+r.width*.6, py=ev&&ev.clientY?ev.clientY:r.top+r.height*.6;
+  keys.style.left=Math.min(gr.width-60,px-gr.left+14)+'px'; keys.style.top=Math.min(gr.height-30,py-gr.top+20)+'px';
+  keys.classList.add('on','down');
+  scan.style.left=(r.left-gr.left)+'px'; scan.style.top=(r.top-gr.top)+'px'; scan.style.width=r.width+'px'; scan.style.height=r.height+'px';
+  pop.classList.remove('on','closing'); clearTimeout(closeT);
+  timers.push(setTimeout(function(){ keys.classList.remove('down'); restart(scan,'go'); },140));
+  timers.push(setTimeout(function(){ scan.classList.remove('go'); open={g:g,w:w,b:b,demo:demo,ms:60+Math.floor(Math.random()*90)};
+    pop.classList.remove('saved'); render(); place(b); void pop.offsetWidth; pop.classList.add('on'); hold(); },430));
+  timers.push(setTimeout(function(){ keys.classList.remove('on'); },1100));
+}
+/* the pop-up as CatchUp draws it (Views/PopupWindow.cs): word, "Save word" with the bookmark, the dictionary article,
+   the sentence with the word marked, the status line, and the tomato peeking from the bottom edge under the word */
+var PROC={Deltarune:'DELTARUNE','Doki Doki Literature Club!':'DDLC','Disco Elysium':'disco'};
+function render(){
+  if(!open) return; var w=open.w, g=open.g, e=JA[w.key]||{g:[]}, ru=isRu();
+  document.getElementById('pw').textContent=w.key;
+  document.getElementById('psavel').textContent=pop.classList.contains('saved')?(ru?'Сохранено':'Saved'):(ru?'Сохранить слово':'Save word');
+  var h='<div class="sec"><span>'+(ru?'Словарь':'Dictionary')+'</span><i></i></div><div class="defs"><div><div class="dn">JMdict (English)</div>';
+  e.g.forEach(function(gr){ var a=w.key+(e.r&&e.r!==w.key?' 【'+e.r+'】':'')+'\n'+gr[0]; gr[1].forEach(function(x,i){a+='\n'+(i+1)+'. '+x;}); h+='<div class="art">'+esc(a)+'</div>'; });
+  document.getElementById('pbody').innerHTML=h+'</div></div>'; document.getElementById('pbody').scrollTop=0;
+  var s=g.text[w.s], at=0, c='';
+  g.words.filter(function(x){return x.s===w.s;}).forEach(function(x){
+    if(x.at>at) c+='<span>'+esc(s.slice(at,x.at))+'</span>';
+    c+='<span'+(x===w?' class="hl"':'')+'>'+esc(x.surf)+'</span>'; at=x.at+x.surf.length; });
+  if(at<s.length) c+='<span>'+esc(s.slice(at))+'</span>';
+  var ctx=document.getElementById('pctx'); ctx.innerHTML=c;
+  document.getElementById('pmeta').textContent=open.ms+(ru?' мс':' ms')+', WGC, '+(ru?'исходный':'original')+', '+(PROC[g.name]||g.name)+', '+(ru?'японский':'japanese');
+  var hl=ctx.querySelector('.hl'); if(hl) ctx.scrollTop=hl.offsetTop-ctx.offsetTop-4;
+}
+function place(b){
+  var ww=wrapEl.getBoundingClientRect(), gr=gameEl.getBoundingClientRect(), r=b.getBoundingClientRect();
+  var k, x, y, gl=gr.left-ww.left, gt=gr.top-ww.top;
+  if(gr.width<640) k=Math.min(1,(ww.width-20)/440); else k=Math.max(.78,Math.min(1,gr.width/1300));
+  var pw=440*k, ph=420*k;
+  if(gr.width<640){ x=(ww.width-pw)/2; y=gt+gr.height+10; }
+  else if((open.g.side||[]).indexOf(b.dataset.s)>=0){ /* text in a side panel: open next to it */
+    var pl=r.left; b.parentNode.querySelectorAll('.hs[data-s="'+b.dataset.s+'"]').forEach(function(o){ pl=Math.min(pl,o.getBoundingClientRect().left); });
+    x=Math.max(gl+10, pl-ww.left-pw-24); y=Math.max(gt+10, Math.min(gt+gr.height-ph-10, r.top-ww.top-40));
+  } else {
+    x=r.left-ww.left+r.width/2-pw/2; x=Math.max(gl+10,Math.min(gl+gr.width-pw-10,x));
+    /* keep the whole sentence readable: go below it, or above its first line */
+    var top=r.top, bottom=r.bottom;
+    b.parentNode.querySelectorAll('.hs[data-s="'+b.dataset.s+'"]').forEach(function(o){ var q=o.getBoundingClientRect(); if(Math.abs(q.top-r.top)<r.height*2.5){ top=Math.min(top,q.top); bottom=Math.max(bottom,q.bottom); } });
+    y = bottom+6+ph < gr.bottom ? bottom-ww.top+6 : Math.max(gt+6, top-ww.top-ph-6);
+  }
+  var ox=r.left-ww.left+r.width/2-x, oy=r.top-ww.top+r.height/2-y;
+  pop.style.left=x+'px'; pop.style.top=y+'px'; pop.style.width=pw+'px'; pop.style.height=ph+'px';
+  pop.style.transformOrigin=ox+'px '+oy+'px'; card.style.zoom=k;
+  var mw=measure(document.getElementById('pmeta'));
+  var minX=Math.max(16,20+mw+10), mx=Math.max(Math.min(minX,440-18-46),Math.min(440-18-46,ox/k-1-23));
+  tom.style.left=mx+'px';
+}
+function measure(el){ var s=document.createElement('span'); s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:11px'; s.textContent=el.textContent; card.appendChild(s); var v=s.offsetWidth; s.remove(); return v; }
+function closePop(){
+  timers.forEach(clearTimeout); timers=[]; keys.classList.remove('on','down'); scan.classList.remove('go');
+  if(pop.classList.contains('on')){ pop.classList.remove('on'); pop.classList.add('closing'); clearTimeout(closeT); closeT=setTimeout(function(){pop.classList.remove('closing');},230); }
+  open=null; hold();
+  gameEl.querySelectorAll('.hs.sel').forEach(function(x){x.classList.remove('sel');});
+}
+pop.addEventListener('click',function(e){ e.stopPropagation(); stopDemo(); if(open&&open.demo){ open.demo=false; hold(); } });
+document.getElementById('px').onclick=function(e){ e.stopPropagation(); closePop(); };
+function save(){ if(pop.classList.contains('saved')) return; pop.classList.add('saved'); render(); }
+document.getElementById('psave').onclick=save;
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ stopDemo(); closePop(); } });
+addEventListener('resize',layout);
+layout(); show(0,!reduce);
+/* header, language, reveal, release info */
+var header=document.getElementById('top');
+addEventListener('scroll',function(){header.classList.toggle('solid',scrollY>20);},{passive:true});
+document.querySelectorAll('.langsw button').forEach(function(b){
+  b.addEventListener('click',function(){var ru=b.dataset.l==='ru';document.documentElement.classList.toggle('ru',ru);document.documentElement.lang=ru?'ru':'en';try{localStorage.setItem('lang',b.dataset.l);}catch(e){}mark();
+    if(open) render(); });
+});
+function mark(){var ru=isRu();document.querySelectorAll('.langsw button').forEach(function(x){x.classList.toggle('on',(x.dataset.l==='ru')===ru);});} mark();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';io.observe(el);});
+fetch('https://api.github.com/repos/Lskate/CatchUp/releases?per_page=100').then(function(r){return r.ok?r.json():[];}).then(function(rs){
+  var latest=rs.find(function(r){return !r.draft;}); if(!latest) return;
+  var setup=(latest.assets||[]).find(function(a){return /Setup\.exe$/i.test(a.name);});
+  if(setup) document.querySelectorAll('a.dl').forEach(function(a){a.href=setup.browser_download_url;});
+  document.querySelectorAll('.ver').forEach(function(v){v.textContent=latest.tag_name.replace(/^v/,'')+' · ';});
+}).catch(function(){});
+(function(){var b=document.querySelector('header .brand'),w=b&&b.querySelector('.bw');if(!w)return;var l=w.lastElementChild;
+b.addEventListener('mouseenter',function(){if(w.classList.contains('play'))return;w.classList.add('play');});
+l.addEventListener('animationend',function(){w.classList.remove('play');});})();(function(){var AR='<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>';
+document.querySelectorAll('a.btn > svg').forEach(function(s){var ic=document.createElement('span');ic.className='ic';s.parentNode.insertBefore(ic,s);s.classList.add('win');ic.appendChild(s);ic.insertAdjacentHTML('beforeend',AR);});})();
+/* download click: a tomato is thrown from the viewer into the screen and splats on the button;
+   the splat fades away, and a new throw wipes the old one first so they never pile up */
+(function(){
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var NS='http://www.w3.org/2000/svg';
+var defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+
+ '<radialGradient id="tb" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#ff5a3a"/><stop offset=".45" stop-color="#e42a1a"/><stop offset=".8" stop-color="#b3130d"/><stop offset="1" stop-color="#6a0806"/></radialGradient>'+
+ '<radialGradient id="tshade" cx="50%" cy="95%" r="60%"><stop offset="0" stop-color="#3a0303" stop-opacity=".55"/><stop offset="1" stop-color="#3a0303" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="tdimple" cx="50%" cy="22%" r="22%"><stop offset="0" stop-color="#5a0705" stop-opacity=".6"/><stop offset="1" stop-color="#5a0705" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="thl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#ffd9cc" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+ '<linearGradient id="tleaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb43c"/><stop offset="1" stop-color="#2d6a1a"/></linearGradient>'+
+ '<filter id="tskin" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>'+
+ '<radialGradient id="sg" cx="45%" cy="42%" r="60%"><stop offset="0" stop-color="#ff6a32"/><stop offset=".45" stop-color="#e8361c"/><stop offset=".8" stop-color="#a80f0a"/><stop offset="1" stop-color="#5e0606"/></radialGradient>'+
+ '</defs></svg>';
+var BODY='M50 20 C62 17 74 20 83 30 C93 41 95 58 89 71 C82 86 67 94 50 94 C33 94 18 86 11 71 C5 58 7 41 17 30 C26 20 38 17 50 20 Z';
+var TOM='<svg viewBox="0 0 100 100" width="100%" height="100%">'+
+ '<path d="'+BODY+'" fill="url(#tb)"/><path d="'+BODY+'" fill="url(#tshade)"/><path d="'+BODY+'" filter="url(#tskin)" opacity=".5"/>'+
+ '<path d="M33 27 Q30 50 36 80" stroke="#7a0907" stroke-width="2.4" fill="none" opacity=".14"/><path d="M67 27 Q70 50 64 80" stroke="#7a0907" stroke-width="2.4" fill="none" opacity=".14"/>'+
+ '<path d="'+BODY+'" fill="url(#tdimple)"/>'+
+ '<ellipse cx="33" cy="40" rx="15" ry="10" fill="url(#thl)" transform="rotate(-28 33 40)"/><ellipse cx="29" cy="43" rx="4.5" ry="2.6" fill="#fff" opacity=".9" transform="rotate(-28 29 43)"/>'+
+ '<ellipse cx="72" cy="70" rx="8" ry="4" fill="#ff8a6a" opacity=".25" transform="rotate(-40 72 70)"/>'+
+ '<g transform="translate(50 24)"><path d="M0 0 C-6 -1 -14 2 -22 7 C-14 6 -7 4 -2 3 Z" fill="url(#tleaf)"/><path d="M0 0 C6 -1 14 1 22 6 C14 6 7 4 2 3 Z" fill="url(#tleaf)"/>'+
+ '<path d="M0 0 C-3 3 -9 9 -12 15 C-6 11 -2 7 1 3 Z" fill="url(#tleaf)"/><path d="M0 0 C3 3 9 8 13 14 C7 11 3 7 -1 3 Z" fill="url(#tleaf)"/>'+
+ '<path d="M0 0 C-2 -4 -4 -8 -9 -10 C-4 -6 -2 -3 1 1 Z" fill="url(#tleaf)"/><path d="M0 0 C3 -3 6 -6 11 -8 C6 -4 3 -2 -1 1 Z" fill="url(#tleaf)"/>'+
+ '<path d="M-1.6 1 C-2 -5 -1 -10 1.5 -14 L3.2 -13 C1.4 -9 1 -5 1.6 1 Z" fill="#3c7f22"/></g></svg>';
+function rnd(a,b){return a+Math.random()*(b-a)}
+function splatSVG(size,drips){var n=26,pts=[],cx=100,cy=100,i,s;
+ for(i=0;i<n;i++){var a=i/n*Math.PI*2,r=(i%3===0?rnd(58,88):rnd(38,52));pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r*.8])}
+ var d='M'+pts[0][0]+' '+pts[0][1];for(i=1;i<=n;i++){var p=pts[i%n],q=pts[(i-1)%n];d+=' Q'+q[0]+' '+q[1]+' '+((p[0]+q[0])/2)+' '+((p[1]+q[1])/2)}d+='Z';
+ s='<svg viewBox="0 0 200 200" width="'+size+'" height="'+size+'" style="overflow:visible"><path d="'+d+'" fill="url(#sg)" opacity=".95"/>';
+ for(i=0;i<5;i++)s+='<path d="M'+rnd(70,130)+' '+rnd(70,130)+' q'+rnd(-14,14)+' '+rnd(-10,10)+' '+rnd(8,18)+' '+rnd(-4,4)+'" stroke="#ff8a5a" stroke-width="'+rnd(5,9)+'" stroke-linecap="round" fill="none" opacity=".55"/>';
+ for(i=0;i<16;i++){var a2=rnd(0,6.28),r2=rnd(70,110);s+='<circle cx="'+(cx+Math.cos(a2)*r2)+'" cy="'+(cy+Math.sin(a2)*r2*.85)+'" r="'+rnd(2,6.5)+'" fill="#d82a14" opacity=".95"/>'}
+ for(i=0;i<12;i++){var a3=rnd(0,6.28),r3=rnd(5,42),x3=cx+Math.cos(a3)*r3,y3=cy+Math.sin(a3)*r3;s+='<ellipse cx="'+x3+'" cy="'+y3+'" rx="3.6" ry="2.2" fill="#ff8f66" opacity=".75" transform="rotate('+rnd(0,180)+' '+x3+' '+y3+')"/>'}
+ s+='<path d="M60 '+rnd(70,90)+' q12 -18 30 -14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".28"/>';
+ for(i=0;i<drips;i++)s+='<rect class="drip" x="'+rnd(65,135)+'" y="'+rnd(115,135)+'" width="'+rnd(5,9)+'" height="0" rx="4" fill="#c41a10" opacity=".95"/>';
+ return s+'</svg>'}
+var flying=null;
+function wipe(){document.querySelectorAll('.tsplat').forEach(function(s){s.remove()})}
+function bits(p,count){var C=['#e8301c','#d01f10','#b8140c','#f04a2a','#9e0f08'];
+ for(var i=0;i<count;i++){var b=document.createElement('div');b.className='tbit';var s=rnd(5,13),c=C[i%C.length];
+  b.style.cssText='width:'+s+'px;height:'+s+'px;margin:'+(-s/2)+'px 0 0 '+(-s/2)+'px;background:radial-gradient(circle at 35% 30%,rgba(255,170,140,.85),'+c+' 45%,'+c+' 80%,rgba(90,5,3,.9))';document.body.appendChild(b);
+  var a=rnd(0,6.28),r=rnd(40,130),x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r*.6,ang=Math.atan2(y-25-p.y,x-p.x)*180/Math.PI,st=rnd(1.4,2.2);
+  b.animate([{transform:'translate('+p.x+'px,'+p.y+'px) rotate('+ang+'deg) scale('+st+',.75)'},{transform:'translate('+x+'px,'+(y-25)+'px) rotate('+ang+'deg) scale(1.1,.95)',offset:.4},{transform:'translate('+x+'px,'+(y+110)+'px) rotate(90deg) scale(1.3,.85)',opacity:0}],{duration:rnd(650,950),easing:'cubic-bezier(.2,.5,.5,1)'}).onfinish=function(){this.effect.target.remove()}}}
+function throwAt(btn,done){
+ if(flying){flying.cancel();flying.effect.target.remove();flying=null}
+ wipe();
+ var r=btn.getBoundingClientRect(),b={x:r.left+r.width/2,y:r.top+r.height/2},SZ=40,S0=4,S1=.8,H=90,ROT=-260,MS=470,n=30,k=[];
+ var t=document.createElement('div');t.className='tfly';t.style.cssText='width:'+SZ+'px;height:'+SZ+'px;margin:'+(-SZ/2)+'px 0 0 '+(-SZ/2)+'px';t.innerHTML='<img src="site/tomato-throw.png" alt="" style="display:block;width:100%;height:100%;object-fit:contain">';document.body.appendChild(t);
+ var a={x:b.x+140,y:innerHeight+SZ*S0*.35};
+ for(var i=0;i<=n;i++){var u=i/n,e=1-Math.pow(1-u,1.6),x=a.x+(b.x-a.x)*e,y=a.y+(b.y-a.y)*e-H*4*e*(1-e),s=S0+(S1-S0)*(1-Math.pow(1-u,2.2));
+  k.push({transform:'translate('+x+'px,'+y+'px) rotate('+(ROT*u)+'deg) scale('+s+')',filter:'blur('+Math.max(0,(s-1.2)*2.2).toFixed(1)+'px)'})}
+ flying=t.animate(k,{duration:MS,easing:'linear'});
+ flying.onfinish=function(){t.remove();flying=null;
+  btn.animate([{transform:'none'},{transform:'translateY(3px) scale(1.05,.9)'},{transform:'translateY(-1px)'},{transform:'none'}],{duration:260,easing:'ease-out'});
+  var size=Math.min(130,Math.max(70,r.width*.6)),w=document.createElement('div');w.className='tsplat';
+  w.style.left=(btn.offsetWidth/2-size/2)+'px';w.style.top=(btn.offsetHeight/2-size/2)+'px';w.innerHTML=splatSVG(size,4);btn.appendChild(w);
+  w.animate([{transform:'scale(.25)',opacity:.5},{transform:'scale(1.12)',opacity:1,offset:.55},{transform:'scale(1)'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'});
+  w.querySelectorAll('.drip').forEach(function(d){d.animate([{height:'0px'},{height:rnd(18,50)+'px'}],{duration:rnd(1400,2400),delay:rnd(150,500),easing:'cubic-bezier(.3,.1,.4,1)',fill:'forwards'})});
+  w.animate([{opacity:1},{opacity:0}],{duration:1400,delay:2600,fill:'forwards'}).onfinish=function(){w.remove()};
+  bits(b,12);
+  if(done)setTimeout(done,150);
+ };
+}
+if(reduce)return;
+document.body.insertAdjacentHTML('beforeend',defs);(new Image).src='site/tomato-throw.png';
+var dls=document.querySelectorAll('a.btn.dl');[dls[dls.length-1]].forEach(function(btn){
+ btn.addEventListener('click',function(e){
+  if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;   // new tab etc: leave it alone
+  e.preventDefault();var href=btn.href;
+  throwAt(btn,function(){location.href=href});
+ });
+});
+})();
+</script>
+<script>
+(function(){
+ if(location.href.slice(-1)==='#')history.replaceState(null,'',location.pathname+location.search);
+ var b=document.querySelector('a.brand');
+ if(b)b.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',location.pathname+location.search)});
+})();
+</script>
+</body>
+</html>
