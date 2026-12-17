@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru" class="ru" data-alt="../../docs/">
+<head>
+<meta charset="utf-8">
+<script>(function(){var h=location.hostname,ok=location.protocol==="file:"||/^(catchup-app\.github\.io|localhost|127\.0\.0\.1)$/.test(h)||/\.translate\.goog$/.test(h)||h==="web.archive.org";if(!ok){location.replace("https://catchup-app.github.io"+location.pathname.replace(/^.*?(\/(?:ru\/)?(?:docs\/.*)?)$/,"$1")+location.hash);return}if(top!==self){try{top.location.replace(self.location.href)}catch(e){document.documentElement.style.visibility="hidden"}}})();</script>
+<script>(function(){var d=document.documentElement,pl=d.lang,alt=d.getAttribute("data-alt"),s=null;try{s=localStorage.getItem("lang")}catch(e){}var w=s||(/^(ru|uk|be|kk)/i.test(navigator.language||"")?"ru":"en");if(alt&&((pl==="en"&&w==="ru")||(pl==="ru"&&s==="en"))){location.replace(alt+location.hash);return}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".langsw button");if(!b)return;var l=b.getAttribute("data-l");try{localStorage.setItem("lang",l)}catch(x){}if(l!==pl&&alt){e.preventDefault();e.stopImmediatePropagation();location.href=alt+location.hash}},true)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документация CatchUp — перевод слов в играх и карточки Anki</title>
+<meta name="description" content="Как установить и настроить CatchUp, переводить слова в играх, пользоваться стоп-кадром, добавлять словари, получить бесплатный ключ Gemini и отправлять слова в Anki.">
+<meta property="og:title" content="Документация CatchUp">
+<meta property="og:description" content="Установка, настройка и работа с CatchUp — переводчиком слов в играх с карточками Anki в один клик."><meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://catchup-app.github.io/social-preview.png">
+<meta property="og:url" content="https://catchup-app.github.io/ru/docs/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://catchup-app.github.io/ru/docs/">
+<link rel="alternate" hreflang="en" href="https://catchup-app.github.io/docs/"><link rel="alternate" hreflang="ru" href="https://catchup-app.github.io/ru/docs/"><link rel="alternate" hreflang="x-default" href="https://catchup-app.github.io/docs/">
+<link rel="icon" href="../../catchup-mascot.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&family=Jersey+10&display=swap">
+<link rel="stylesheet" href="../../site/docs.css">
+</head>
+<body>
+<header>
+ <div class="in">
+  <a class="brand" href="../"><img src="../../catchup-mascot.png" alt=""><span class="bw" aria-label="CatchUp"><i style="--i:0;--c:#ff4a45">C</i><i style="--i:1;--c:#ff8a3d">a</i><i style="--i:2;--c:#ffd84d">t</i><i style="--i:3;--c:#7be37b">c</i><i style="--i:4;--c:#5fd3ff">h</i><i style="--i:5;--c:#9b8cff">U</i><i style="--i:6;--c:#ff6fb5">p</i></span></a>
+  <nav class="links">
+   <a href="../#how"><span lang="en">How it works</span><span lang="ru">Как работает</span></a>
+   <a href="../#anki">Anki</a>
+   <a href="../#faq"><span lang="en">FAQ</span><span lang="ru">Вопросы</span></a>
+   <a href="./" class="on"><span lang="en">Docs</span><span lang="ru">Документация</span></a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="langsw" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+  <a class="dlb dl" href="https://github.com/Lskate/CatchUp/releases/latest"><span lang="en">Download</span><span lang="ru">Скачать</span></a>
+ </div>
+</header>
+
+<div class="layout">
+<aside class="side" aria-label="Documentation">
+ <h4><span lang="en">Getting started</span><span lang="ru">Начало работы</span></h4>
+ <ul>
+  <li><a href="#install"><span lang="en">Install</span><span lang="ru">Установка</span></a></li>
+  <li><a href="#setup"><span lang="en">Setup wizard</span><span lang="ru">Мастер настройки</span></a></li>
+ </ul>
+ <h4><span lang="en">In games</span><span lang="ru">В играх</span></h4>
+ <ul>
+  <li><a href="#lookup"><span lang="en">Looking up words</span><span lang="ru">Перевод слов</span></a></li>
+  <li><a href="#freeze"><span lang="en">Freeze frame</span><span lang="ru">Стоп-кадр</span></a></li>
+  <li><a href="#games"><span lang="en">Tips for games</span><span lang="ru">Советы для игр</span></a></li>
+ </ul>
+ <h4><span lang="en">Languages</span><span lang="ru">Языки</span></h4>
+ <ul>
+  <li><a href="#dictionaries"><span lang="en">Languages and dictionaries</span><span lang="ru">Языки и словари</span></a></li>
+  <li><a href="#ai"><span lang="en">AI translation (Gemini)</span><span lang="ru">Перевод через ИИ (Gemini)</span></a></li>
+ </ul>
+ <h4><span lang="en">Words and Anki</span><span lang="ru">Слова и Anki</span></h4>
+ <ul>
+  <li><a href="#words"><span lang="en">My words</span><span lang="ru">Мои слова</span></a></li>
+  <li><a href="#why-anki"><span lang="en">What is Anki</span><span lang="ru">Что такое Anki</span></a></li>
+  <li><a href="#anki"><span lang="en">Anki cards</span><span lang="ru">Карточки Anki</span></a></li>
+  <li><a href="#voice"><span lang="en">Pronunciation</span><span lang="ru">Озвучка</span></a></li>
+ </ul>
+ <h4><span lang="en">Help</span><span lang="ru">Помощь</span></h4>
+ <ul>
+  <li><a href="#data"><span lang="en">Your data</span><span lang="ru">Ваши данные</span></a></li>
+  <li><a href="#trouble"><span lang="en">Troubleshooting</span><span lang="ru">Если не работает</span></a></li>
+  <li><a href="changelog/"><span lang="en">Release notes</span><span lang="ru">Что нового в версиях</span></a></li>
+ </ul>
+</aside>
+
+<article>
+<h1><span lang="en">Documentation</span><span lang="ru">Документация</span></h1>
+<p class="lead"><span lang="en">Everything about CatchUp in one place: how to set it up, use it in games and turn the words you look up into Anki cards.</span><span lang="ru">Всё о CatchUp на одной странице: как настроить, как пользоваться в играх и как превращать найденные слова в карточки Anki.</span></p>
+
+
+
+<!-- ============ INSTALL ============ -->
+<h2 id="install"><span lang="en">Install</span><span lang="ru">Установка</span></h2>
+<p><span lang="en">CatchUp runs on Windows 10 and 11 (64-bit). .NET and other components are already inside, nothing else needs to be installed.</span><span lang="ru">CatchUp работает на Windows 10 и 11 (64 бит). .NET и остальные компоненты уже внутри, ставить ничего не нужно.</span></p>
+<ol>
+ <li><span lang="en">Open the <a href="https://github.com/Lskate/CatchUp/releases/latest">latest release</a> and download one of the files:</span><span lang="ru">Откройте <a href="https://github.com/Lskate/CatchUp/releases/latest">последний релиз</a> и скачайте один из файлов:</span>
+  <ul>
+   <li><code>CatchUp-…-Setup.exe</code> — <span lang="en">the installer. No admin rights needed, it installs into your user folder and adds a Start menu shortcut.</span><span lang="ru">установщик. Права администратора не нужны: программа ставится в папку пользователя и добавляет ярлык в «Пуск».</span></li>
+   <li><code>CatchUp-…-portable.zip</code> — <span lang="en">the portable version. Unzip it anywhere (a flash drive, D:\Games) and run <code>CatchUp.exe</code>.</span><span lang="ru">портативная версия. Распакуйте куда угодно (флешка, D:\Games) и запустите <code>CatchUp.exe</code>.</span></li>
+  </ul></li>
+ <li><span lang="en">Run the file. The setup wizard opens on the first start.</span><span lang="ru">Запустите файл. При первом запуске откроется мастер настройки.</span></li>
+</ol>
+<div class="note"><p><span lang="en"><b>SmartScreen says "Unknown publisher"?</b> The app has no paid code signature. Click <span class="ui">More info</span> → <span class="ui">Run anyway</span>. The SHA-256 checksums of the files are listed in every release.</span><span lang="ru"><b>SmartScreen пишет «неизвестный издатель»?</b> У программы нет платной цифровой подписи. Нажмите <span class="ui">Подробнее</span> → <span class="ui">Выполнить в любом случае</span>. Контрольные суммы SHA-256 файлов указаны в описании каждого релиза.</span></p></div>
+<p><span lang="en">To update, download the new version and install it over the old one: your words and settings stay. To uninstall, open Windows <span class="ui">Settings</span> → <span class="ui">Apps</span> → CatchUp. The uninstaller asks whether to delete your words and settings; by default they are kept.</span><span lang="ru">Чтобы обновиться, скачайте новую версию и установите поверх старой: слова и настройки сохранятся. Удаление — «Параметры» Windows → <span class="ui">Приложения</span> → CatchUp. Программа удаления спросит, удалять ли ваши слова и настройки; по умолчанию они остаются.</span></p>
+
+<!-- ============ SETUP ============ -->
+<h2 id="setup"><span lang="en">Setup wizard</span><span lang="ru">Мастер настройки</span></h2>
+<p><span lang="en">The wizard walks you through everything in a few steps. You can skip any step and close the window at any time: next time it continues where you stopped. To run it again: <span class="ui">Settings</span> → <span class="ui">Advanced</span> → <span class="ui">Setup wizard</span>.</span><span lang="ru">Мастер проводит по всему за несколько шагов. Любой шаг можно пропустить, а окно закрыть в любой момент: в следующий раз мастер продолжит с того же места. Запустить заново: <span class="ui">Настройки</span> → <span class="ui">Дополнительно</span> → <span class="ui">Мастер настройки</span>.</span></p>
+<figure><img lang="en" src="../../site/docs/en-setup-languages.jpg" width="1200" height="750" alt="The Languages step of the setup wizard." loading="lazy"><img lang="ru" src="../../site/docs/ru-setup-languages.jpg" width="1200" height="750" alt="Шаг «Языки» в мастере настройки." loading="lazy"><figcaption><span lang="en">The Languages step of the setup wizard.</span><span lang="ru">Шаг «Языки» в мастере настройки.</span></figcaption></figure>
+<ol>
+ <li><b><span lang="en">Languages.</span><span lang="ru">Языки.</span></b> <span lang="en"><span class="ui">I'm learning</span> is the language of the text in your games. <span class="ui">My language</span> is the one you get explanations in.</span><span lang="ru"><span class="ui">Я изучаю</span> — язык текста в ваших играх. <span class="ui">Мой язык</span> — язык, на котором вы получаете объяснения.</span></li>
+ <li><b><span lang="en">Try it.</span><span lang="ru">Попробуйте.</span></b> <span lang="en">A demo text: point at a word and press the hotkey. Here you can also change the hotkey.</span><span lang="ru">Демо-текст: наведите курсор на слово и нажмите горячую клавишу. Здесь же можно сменить сочетание.</span></li>
+ <li><b><span lang="en">Freeze frame.</span><span lang="ru">Стоп-кадр.</span></b> <span lang="en">A short demo of <a href="#freeze">freeze frame</a> for games with a hidden cursor.</span><span lang="ru">Короткое демо <a href="#freeze">стоп-кадра</a> для игр, где не видно курсора.</span></li>
+ <li><b><span lang="en">Dictionaries.</span><span lang="ru">Словари.</span></b> <span lang="en">If there is no dictionary for your language yet, pick one from the list and click <span class="ui">Download</span>.</span><span lang="ru">Если словаря для вашего языка ещё нет, выберите его в списке и нажмите <span class="ui">Скачать</span>.</span></li>
+ <li><b><span lang="en">AI translation (optional).</span><span lang="ru">Перевод через ИИ (необязательно).</span></b> <span lang="en">A free Gemini key for translation in context, see <a href="#ai">below</a>.</span><span lang="ru">Бесплатный ключ Gemini для перевода в контексте, подробнее <a href="#ai">ниже</a>.</span></li>
+ <li><b>Anki <span lang="en">(optional)</span><span lang="ru">(необязательно)</span>.</b> <span lang="en">Checks that Anki and AnkiConnect are installed and running, then creates the deck and the card type.</span><span lang="ru">Проверяет, что Anki и AnkiConnect установлены и запущены, и создаёт колоду и тип карточки.</span></li>
+ <li><b><span lang="en">Games.</span><span lang="ru">Игры.</span></b> <span lang="en">A few tips, and a summary of what is set up.</span><span lang="ru">Несколько советов и итог: что настроено, а что пропущено.</span></li>
+</ol>
+<p><span lang="en">The wizard downloads nothing and installs nothing until you click a button.</span><span lang="ru">Мастер ничего не скачивает и не ставит, пока вы не нажмёте кнопку.</span></p>
+
+<!-- ============ LOOKUP ============ -->
+<h2 id="lookup"><span lang="en">Looking up words</span><span lang="ru">Перевод слов</span></h2>
+<p><span lang="en">Point at a word on the screen and press <span class="kbd">Alt+Q</span>. CatchUp reads the text around the cursor, finds the word and its dictionary form (<i>went → go</i>, <i>ging → gehen</i>) and shows the translation next to it, on top of the game. The game keeps focus and doesn't minimize.</span><span lang="ru">Наведите курсор на слово на экране и нажмите <span class="kbd">Alt+Q</span>. CatchUp прочитает текст вокруг курсора, найдёт слово и его начальную форму (<i>went → go</i>, <i>ging → gehen</i>) и покажет перевод рядом, поверх игры. Игра остаётся в фокусе и не сворачивается.</span></p>
+<h3 id="popup"><span lang="en">The pop-up window</span><span lang="ru">Всплывающее окно</span></h3>
+<ul>
+ <li><span lang="en">At the top, the dictionary entry appears right away. With a Gemini key, the meaning <b>in this sentence</b> comes a moment later.</span><span lang="ru">Сверху сразу появляется статья из словаря. С ключом Gemini через мгновение добавится значение <b>именно в этом предложении</b>.</span></li>
+ <li><span lang="en">At the bottom is the whole sentence. Click another word in it to look it up, drag across words or Shift+click to select a range.</span><span lang="ru">Внизу — всё предложение. Щёлкните по другому слову, чтобы перевести его, или протяните мышью (Shift+щелчок), чтобы выделить несколько слов.</span></li>
+ <li><span lang="en"><span class="ui">Save word</span> sends the word with the sentence and a screenshot to <a href="#words">My words</a> and to <a href="#anki">Anki</a>.</span><span lang="ru"><span class="ui">Сохранить слово</span> отправляет слово с предложением и скриншотом в <a href="#words">Мои слова</a> и в <a href="#anki">Anki</a>.</span></li>
+ <li><span lang="en"><span class="kbd">Esc</span> or a right click closes the window.</span><span lang="ru"><span class="kbd">Esc</span> или правый щелчок закрывают окно.</span></li>
+</ul>
+<h3 id="phrases"><span lang="en">Phrases and idioms</span><span lang="ru">Фразы и идиомы</span></h3>
+<ol>
+ <li><span lang="en">Press <span class="kbd">Alt+Q</span> on the first word and <b>keep holding <span class="kbd">Alt</span></b>.</span><span lang="ru">Нажмите <span class="kbd">Alt+Q</span> на первом слове и <b>не отпускайте <span class="kbd">Alt</span></b>.</span></li>
+ <li><span lang="en">Move the cursor along the text: the selection grows word by word, even onto the next line (up to 15 words).</span><span lang="ru">Ведите курсор по тексту: выделение растёт по словам, в том числе на следующую строку (до 15 слов).</span></li>
+ <li><span lang="en">Release <span class="kbd">Alt</span> and click (or press <span class="kbd">Alt+Q</span>) to translate the phrase. <span class="kbd">Esc</span> cancels.</span><span lang="ru">Отпустите <span class="kbd">Alt</span> и щёлкните (или нажмите <span class="kbd">Alt+Q</span>), чтобы перевести фразу. <span class="kbd">Esc</span> — отмена.</span></li>
+</ol>
+<p><span lang="en">Phrasal verbs and idioms are found in their dictionary form: <i>picked it up → pick up</i>, <i>kicked the bucket → kick the bucket</i>. Gemini marks idioms and shows the literal translation.</span><span lang="ru">Фразовые глаголы и идиомы находятся в начальной форме: <i>picked it up → pick up</i>, <i>kicked the bucket → kick the bucket</i>. Gemini отмечает идиомы и показывает дословный перевод.</span></p>
+<h3 id="hotkeys"><span lang="en">Hotkeys</span><span lang="ru">Горячие клавиши</span></h3>
+<table>
+ <tr><th><span lang="en">Keys</span><span lang="ru">Клавиши</span></th><th><span lang="en">What it does</span><span lang="ru">Что делает</span></th></tr>
+ <tr><td><span class="kbd">Alt+Q</span></td><td><span lang="en">Translate the word under the cursor</span><span lang="ru">Перевести слово под курсором</span></td></tr>
+ <tr><td><span class="kbd">Alt+Q</span> + <span lang="en">hold</span><span lang="ru">держать</span> <span class="kbd">Alt</span></td><td><span lang="en">Select a phrase</span><span lang="ru">Выделить фразу</span></td></tr>
+ <tr><td><span class="kbd">Alt+Shift+R</span></td><td><span lang="en">Freeze frame on / off</span><span lang="ru">Стоп-кадр: включить и выключить</span></td></tr>
+ <tr><td><span class="kbd">Esc</span></td><td><span lang="en">Close the translation, then leave freeze frame</span><span lang="ru">Закрыть перевод, затем выйти из стоп-кадра</span></td></tr>
+</table>
+<p><span lang="en">Both shortcuts can be changed in <span class="ui">Settings</span> → <span class="ui">Hotkeys</span>. If another app already uses a shortcut, the Home page shows a warning.</span><span lang="ru">Оба сочетания меняются в <span class="ui">Настройки</span> → <span class="ui">Горячие клавиши</span>. Если сочетание уже занято другой программой, на Главной появится предупреждение.</span></p>
+<figure><img lang="en" src="../../site/docs/en-settings-hotkeys.jpg" width="1200" height="750" alt="Settings: languages and hotkeys." loading="lazy"><img lang="ru" src="../../site/docs/ru-settings-hotkeys.jpg" width="1200" height="750" alt="Настройки: языки и горячие клавиши." loading="lazy"><figcaption><span lang="en">Settings: languages and hotkeys.</span><span lang="ru">Настройки: языки и горячие клавиши.</span></figcaption></figure>
+
+<!-- ============ FREEZE ============ -->
+<h2 id="freeze"><span lang="en">Freeze frame</span><span lang="ru">Стоп-кадр</span></h2>
+<p><span lang="en">Some games hide the cursor, and subtitles disappear before you can point at them. Freeze frame stops the picture so you can read at your own pace.</span><span lang="ru">Некоторые игры прячут курсор, а субтитры исчезают раньше, чем успеваешь на них навести. Стоп-кадр останавливает картинку, и можно читать в своём темпе.</span></p>
+<figure><video width="1280" height="720" src="../../site/freeze-frame-gt.mp4" poster="../../site/freeze-frame-gt.jpg" muted loop playsinline controls preload="none"></video><figcaption><span lang="en">Freeze frame in Ghost of Tsushima.</span><span lang="ru">Стоп-кадр в Ghost of Tsushima.</span></figcaption></figure>
+<ol>
+ <li><span lang="en">Press <span class="kbd">Alt+Shift+R</span> while the subtitle is on screen. CatchUp takes the whole frame of the game at once and shows it on top of the game.</span><span lang="ru">Нажмите <span class="kbd">Alt+Shift+R</span>, пока субтитр на экране. CatchUp сразу снимет весь кадр игры и покажет его поверх неё.</span></li>
+ <li><span lang="en">The game is paused: CatchUp presses the pause key for you. The cursor becomes a normal arrow.</span><span lang="ru">Игра встаёт на паузу: CatchUp сам нажмёт клавишу паузы. Курсор становится обычной стрелкой.</span></li>
+ <li><span lang="en">Point at any word and press <span class="kbd">Alt+Q</span> or just click it. Phrases and saving work as usual.</span><span lang="ru">Наведите на любое слово и нажмите <span class="kbd">Alt+Q</span> или просто щёлкните. Фразы и сохранение работают как обычно.</span></li>
+ <li><span lang="en"><span class="kbd">Esc</span> closes the translation, the second <span class="kbd">Esc</span> returns you to the game and unpauses it.</span><span lang="ru">Первый <span class="kbd">Esc</span> закрывает перевод, второй возвращает в игру и снимает паузу.</span></li>
+</ol>
+<p><span lang="en">The pause key is set in <span class="ui">Settings</span> → <span class="ui">Hotkeys</span> → <span class="ui">Pause the game</span>: <b>Esc</b> (default), <b>P</b> or <b>don't pause</b> for online games. Freeze frame doesn't inject anything into the game and doesn't read its memory: it takes a picture of the window and presses an ordinary key.</span><span lang="ru">Клавиша паузы выбирается в <span class="ui">Настройки</span> → <span class="ui">Горячие клавиши</span> → <span class="ui">Пауза в игре</span>: <b>Esc</b> (по умолчанию), <b>P</b> или <b>не ставить на паузу</b> для онлайн-игр. Стоп-кадр ничего не внедряет в игру и не читает её память: он делает снимок окна и нажимает обычную клавишу.</span></p>
+
+<!-- ============ GAMES ============ -->
+<h2 id="games"><span lang="en">Tips for games</span><span lang="ru">Советы для игр</span></h2>
+<h3 id="which-games"><span lang="en">Which games work best</span><span lang="ru">Какие игры подходят</span></h3>
+<p><span lang="en">Games with a lot of text that let you read at your own pace: visual novels, RPGs, adventure and story games. Switch the game's language to the one you're learning in the game or Steam settings.</span><span lang="ru">Игры, где много текста и его можно читать в своём темпе: визуальные новеллы, RPG, приключения, сюжетные игры. Переключите язык игры на изучаемый в её настройках или в Steam.</span></p>
+<ul>
+ <li><span lang="en"><b>Borderless window.</b> Run the game in borderless (or windowed) mode. In exclusive full screen the game can cover the pop-up, and the screenshot may come out black.</span><span lang="ru"><b>Окно без рамки.</b> Запускайте игру в режиме «оконный без рамки» (borderless) или в окне. В эксклюзивном полноэкранном режиме игра может перекрывать окно перевода, а снимок получится чёрным.</span></li>
+ <li><span lang="en"><b>Look up during pauses</b> in fast scenes, or use <a href="#freeze">freeze frame</a>.</span><span lang="ru"><b>Переводите на паузе</b> в быстрых сценах или пользуйтесь <a href="#freeze">стоп-кадром</a>.</span></li>
+ <li><span lang="en"><b>A game in another language?</b> Set its language in <span class="ui">Settings</span> → <span class="ui">Advanced</span> → <span class="ui">Game profiles</span> (by the game's process name, for example <code>DiscoElysium.exe</code>).</span><span lang="ru"><b>Игра на другом языке?</b> Задайте ей язык в <span class="ui">Настройки</span> → <span class="ui">Дополнительно</span> → <span class="ui">Профили игр</span> (по имени процесса игры, например <code>DiscoElysium.exe</code>).</span></li>
+ <li><span lang="en"><b>The app lives in the tray.</b> Closing the window doesn't quit CatchUp, it waits by the clock. To quit, right-click the tray icon → <span class="ui">Exit</span>.</span><span lang="ru"><b>Программа живёт в трее.</b> Закрытие окна не выключает CatchUp, он ждёт у часов. Чтобы выйти, щёлкните значок в трее правой кнопкой → <span class="ui">Выход</span>.</span></li>
+</ul>
+<h3 id="anti-cheat"><span lang="en">Online games and anti-cheat</span><span lang="ru">Онлайн-игры и античит</span></h3>
+<p><span lang="en">CatchUp doesn't touch the game: no injection, no memory reading, no overlays inside the game. It only takes a picture of the window, like screen recording apps do.</span><span lang="ru">CatchUp не трогает игру: ничего не внедряет, не читает память и не встраивает оверлей в игру. Он только делает снимок окна, как программы для записи экрана.</span></p>
+
+<!-- ============ DICTIONARIES ============ -->
+<h2 id="dictionaries"><span lang="en">Languages and dictionaries</span><span lang="ru">Языки и словари</span></h2>
+<p><span lang="en">Languages you can learn: English, German, French, Spanish, Italian, Portuguese, Polish, Russian, Ukrainian, Japanese and Serbian (beta, Latin and Cyrillic). The app interface is in English or Russian, AI explanations come in your language.</span><span lang="ru">Языки, которые можно учить: английский, немецкий, французский, испанский, итальянский, португальский, польский, русский, украинский, японский и сербский (бета, латиница и кириллица). Интерфейс программы — на русском или английском, объяснения ИИ — на вашем языке.</span></p>
+<h3 id="download-dict"><span lang="en">Download a dictionary</span><span lang="ru">Скачать словарь</span></h3>
+<p><span lang="en">Open <span class="ui">Dictionaries</span> → <span class="ui">Download dictionaries</span> and pick one. Free dictionaries from Wiktionary and JMdict (Japanese) are available; they work offline. Dictionaries in your own language are searched first.</span><span lang="ru">Откройте <span class="ui">Словари</span> → <span class="ui">Скачать словари</span> и выберите нужный. Доступны свободные словари из Викисловаря и JMdict (японский), они работают без интернета. Словари на вашем языке ищутся первыми.</span></p>
+<h3 id="own-dict"><span lang="en">Your own dictionaries</span><span lang="ru">Свои словари</span></h3>
+<p><span lang="en">The <span class="ui">Add</span> button on the same page accepts the common formats:</span><span lang="ru">Кнопка <span class="ui">Добавить</span> там же принимает распространённые форматы:</span></p>
+<ul>
+ <li>StarDict (<code>.ifo</code>)</li>
+ <li>Yomitan (<code>.zip</code>)</li>
+ <li>Lingvo DSL (<code>.dsl</code>, <code>.dsl.dz</code>)</li>
+ <li>MDict (<code>.mdx</code>)</li>
+</ul>
+<p><span lang="en">You can turn dictionaries on and off and change their search order with the arrows. If a dictionary doesn't open, the list says why. Check that its language is right: a dictionary is only searched for its own language.</span><span lang="ru">Словари можно включать и выключать и менять порядок поиска стрелками. Если словарь не открылся, в списке написано почему. Проверьте, что у словаря правильный язык: он ищется только для своего языка.</span></p>
+<h3 id="lang-notes"><span lang="en">Notes on some languages</span><span lang="ru">Особенности языков</span></h3>
+<ul>
+ <li><span lang="en"><b>German:</b> long compound words that aren't in any dictionary are split into parts: <i>Schatzkammerschlüssel = Schatzkammer + Schlüssel</i>.</span><span lang="ru"><b>Немецкий:</b> длинные составные слова, которых нет в словарях, раскладываются на части: <i>Schatzkammerschlüssel = Schatzkammer + Schlüssel</i>.</span></li>
+ <li><span lang="en"><b>Japanese:</b> vertical text is supported, verbs and adjectives are brought to the dictionary form (<i>食べなかった → 食べる</i>), the kana reading goes to the card.</span><span lang="ru"><b>Японский:</b> поддерживается вертикальный текст, глаголы и прилагательные приводятся к словарной форме (<i>食べなかった → 食べる</i>), чтение каной попадает в карточку.</span></li>
+ <li><span lang="en"><b>Serbian (beta):</b> the word is found in both scripts, the card shows both: <i>књига / knjiga</i>.</span><span lang="ru"><b>Сербский (бета):</b> слово ищется в обеих азбуках, в карточке показаны обе: <i>књига / knjiga</i>.</span></li>
+</ul>
+<p><span lang="en">For a language with a different alphabet, CatchUp downloads a text recognition model (8–17 MB) once, only after you click the button.</span><span lang="ru">Для языка с другим алфавитом CatchUp один раз скачивает модель распознавания текста (8–17 МБ) — только по нажатию кнопки.</span></p>
+
+<!-- ============ AI ============ -->
+<h2 id="ai"><span lang="en">AI translation (Gemini)</span><span lang="ru">Перевод через ИИ (Gemini)</span></h2>
+<p><span lang="en">Without a key, CatchUp works with dictionaries only. With a free Gemini key you also get:</span><span lang="ru">Без ключа CatchUp работает только со словарями. С бесплатным ключом Gemini вы получите ещё:</span></p>
+<ul>
+ <li><span lang="en">the meaning of the word <b>in this exact sentence</b>, a short definition and synonyms;</span><span lang="ru">значение слова <b>именно в этом предложении</b>, краткое определение и синонимы;</span></li>
+ <li><span lang="en">a translation of the whole sentence;</span><span lang="ru">перевод всего предложения;</span></li>
+ <li><span lang="en">phrases and idioms explained;</span><span lang="ru">разбор фраз и идиом;</span></li>
+ <li><span lang="en">help with words the app couldn't read or find in dictionaries.</span><span lang="ru">помощь со словами, которые программа не смогла прочитать или не нашла в словарях.</span></li>
+</ul>
+<h3 id="gemini-key"><span lang="en">How to get a free key</span><span lang="ru">Как получить бесплатный ключ</span></h3>
+<ol>
+ <li><span lang="en">Open <a href="https://aistudio.google.com">Google AI Studio</a> and sign in with a Google account (18+).</span><span lang="ru">Откройте <a href="https://aistudio.google.com">Google AI Studio</a> и войдите в аккаунт Google (18+).</span></li>
+ <li><span lang="en">Open <span class="ui">API Keys</span> in the menu on the left (on some pages the button is called <span class="ui">Get API key</span>), create a key and copy it.</span><span lang="ru">Откройте <span class="ui">API Keys</span> в меню слева (на некоторых страницах кнопка называется <span class="ui">Get API key</span>), создайте ключ и скопируйте его.</span></li>
+ <li><span lang="en">In CatchUp: <span class="ui">Settings</span> → <span class="ui">Context translation</span> → paste the key → <span class="ui">Save key</span> → <span class="ui">Check key</span>. The check doesn't use your limit.</span><span lang="ru">В CatchUp: <span class="ui">Настройки</span> → <span class="ui">Перевод в контексте</span> → вставьте ключ → <span class="ui">Сохранить ключ</span> → <span class="ui">Проверить ключ</span>. Проверка не тратит лимит.</span></li>
+</ol>
+<figure><img lang="en" src="../../site/docs/en-gemini-key.jpg" width="1200" height="750" alt="The AI step of the setup wizard explains how to get a key, with screenshots of Google AI Studio." loading="lazy"><img lang="ru" src="../../site/docs/ru-gemini-key.jpg" width="1200" height="750" alt="Шаг «ИИ» в мастере настройки объясняет, как получить ключ, со снимками Google AI Studio." loading="lazy"><figcaption><span lang="en">The AI step of the setup wizard explains how to get a key, with screenshots of Google AI Studio.</span><span lang="ru">Шаг «ИИ» в мастере настройки объясняет, как получить ключ, со снимками Google AI Studio.</span></figcaption></figure>
+<div class="note"><p><span lang="en"><b>Don't turn on billing</b> in Google AI Studio: the free tier is enough. On the free tier, Google may use the text you send to improve its models, so don't look up anything private. Your key is personal: don't share it.</span><span lang="ru"><b>Не включайте оплату</b> в Google AI Studio: бесплатного уровня хватает. На бесплатном уровне Google может использовать отправленный текст для улучшения своих моделей, поэтому не переводите ничего личного. Ключ личный: никому его не передавайте.</span></p></div>
+<h3 id="limits"><span lang="en">Limits</span><span lang="ru">Лимиты</span></h3>
+<ul>
+ <li><span lang="en">Requests are sent only when you press <span class="kbd">Alt+Q</span> or a button, nothing is sent in the background.</span><span lang="ru">Запросы уходят только по <span class="kbd">Alt+Q</span> или кнопке, сами по себе ничего не отправляется.</span></li>
+ <li><span lang="en">Answers are cached: the same word in the same sentence isn't requested twice.</span><span lang="ru">Ответы кэшируются: то же слово в том же предложении второй раз не запрашивается.</span></li>
+ <li><span lang="en">Today's request count is shown in the settings. Each model has its own daily limit: if one runs out, pick another in <span class="ui">Model</span>.</span><span lang="ru">Счётчик запросов за сегодня виден в настройках. У каждой модели свой дневной лимит: если он кончился, выберите другую в <span class="ui">Модель</span>.</span></li>
+ <li><span lang="en">Turn off <span class="ui">Translate right away</span> to ask Gemini only when you click the button in the pop-up.</span><span lang="ru">Снимите <span class="ui">Переводить сразу</span>, чтобы обращаться к Gemini только по кнопке во всплывающем окне.</span></li>
+</ul>
+<figure><img lang="en" src="../../site/docs/en-settings-gemini.jpg" width="1200" height="750" alt="Settings: context translation." loading="lazy"><img lang="ru" src="../../site/docs/ru-settings-gemini.jpg" width="1200" height="750" alt="Настройки: перевод в контексте." loading="lazy"><figcaption><span lang="en">Settings: context translation.</span><span lang="ru">Настройки: перевод в контексте.</span></figcaption></figure>
+
+<!-- ============ WORDS ============ -->
+<h2 id="words"><span lang="en">My words</span><span lang="ru">Мои слова</span></h2>
+<p><span lang="en">Every saved word goes to <span class="ui">My words</span> with the sentence, its translation, the game and a screenshot of the whole frame with the word highlighted.</span><span lang="ru">Каждое сохранённое слово попадает в <span class="ui">Мои слова</span> вместе с предложением, его переводом, названием игры и скриншотом всего кадра с выделенным словом.</span></p>
+<figure><img lang="en" src="../../site/docs/en-my-words.jpg" width="1200" height="750" alt="My words." loading="lazy"><img lang="ru" src="../../site/docs/ru-my-words.jpg" width="1200" height="750" alt="Мои слова." loading="lazy"><figcaption><span lang="en">My words.</span><span lang="ru">Мои слова.</span></figcaption></figure>
+<ul>
+ <li><span lang="en"><b>One word, one entry.</b> <i>leaves</i>, <i>leaving</i> and <i>leave</i> are the same word. Saving it in a new sentence adds an example (up to 5 per word).</span><span lang="ru"><b>Одно слово — одна запись.</b> <i>leaves</i>, <i>leaving</i> и <i>leave</i> — одно слово. Сохранение в новом предложении добавляет пример (до 5 на слово).</span></li>
+ <li><span lang="en">Search, filter by game and by language tabs, sort by any column.</span><span lang="ru">Поиск, фильтр по игре и вкладки по языкам, сортировка по любой колонке.</span></li>
+ <li><span lang="en">Edit the translation by hand: AI won't overwrite it. Mark a word as <span class="ui">Learned (don't send to Anki)</span> so it isn't sent to Anki.</span><span lang="ru">Перевод можно поправить вручную: ИИ его не перезапишет. Отметка <span class="ui">Выучено (не отправлять в Anki)</span> — такое слово не уходит в Anki.</span></li>
+</ul>
+<h3 id="export"><span lang="en">Export</span><span lang="ru">Экспорт</span></h3>
+<p><span lang="en">The <span class="ui">Export</span> button saves the words you see (with the current search and filters) as:</span><span lang="ru">Кнопка <span class="ui">Экспорт</span> сохраняет показанные слова (с учётом поиска и фильтров):</span></p>
+<ul>
+ <li><span lang="en"><b>Anki deck (.apkg)</b> — if you don't use AnkiConnect. Importing it again adds only new words and updates the rest without touching your progress.</span><span lang="ru"><b>Колода Anki (.apkg)</b> — если вы не пользуетесь AnkiConnect. Повторный импорт добавляет только новые слова и обновляет остальные, не трогая прогресс.</span></li>
+ <li><span lang="en"><b>CSV for Excel</b>, <b>text for Quizlet</b> and a <b>readable text file</b>.</span><span lang="ru"><b>CSV для Excel</b>, <b>текст для Quizlet</b> и <b>читаемый текстовый файл</b>.</span></li>
+</ul>
+
+<!-- ============ WHAT IS ANKI ============ -->
+<h2 id="why-anki"><span lang="en">What is Anki and why you need it</span><span lang="ru">Что такое Anki и зачем она нужна</span></h2>
+<p><span lang="en">You meet a new word in a game, look it up, understand it — and a week later it's gone. That's normal: memory drops what you don't come back to. Anki solves exactly this.</span><span lang="ru">Встретили в игре новое слово, перевели, поняли — а через неделю его уже не помните. Это нормально: память выбрасывает то, к чему вы не возвращаетесь. Anki решает именно эту проблему.</span></p>
+<p><span lang="en"><b>Anki</b> is a free flashcard app. A card has a question on the front and the answer on the back. You look at the front, try to remember, open the back and press how well you knew it.</span><span lang="ru"><b>Anki</b> — бесплатная программа для карточек. На лицевой стороне карточки вопрос, на обратной ответ. Вы смотрите на лицевую сторону, пытаетесь вспомнить, открываете ответ и отмечаете, насколько хорошо помнили.</span></p>
+<h3 id="spaced-repetition"><span lang="en">Spaced repetition</span><span lang="ru">Интервальные повторения</span></h3>
+<p><span lang="en">Anki doesn't show all cards every day. It shows a card right before you would forget it: a new word comes back tomorrow, then in a few days, a week, a month. Every time you remember it, the gap grows. Words you know well rarely come up, difficult ones come up more often.</span><span lang="ru">Anki не показывает все карточки каждый день. Она показывает карточку как раз тогда, когда вы вот-вот её забудете: новое слово вернётся завтра, потом через несколько дней, через неделю, через месяц. Каждый раз, когда вы вспомнили слово, промежуток растёт. Хорошо знакомые слова попадаются редко, трудные — чаще.</span></p>
+<p><span lang="en">So 10–15 minutes a day is enough to keep hundreds of words in your head.</span><span lang="ru">Поэтому 10–15 минут в день хватает, чтобы держать в голове сотни слов.</span></p>
+<h3 id="why-with-games"><span lang="en">Why it works so well with games</span><span lang="ru">Почему это так хорошо работает с играми</span></h3>
+<ul>
+ <li><span lang="en"><b>Context.</b> The card shows the sentence from the game and a screenshot of the scene. You remember not a bare word from a list, but the moment you met it.</span><span lang="ru"><b>Контекст.</b> На карточке — предложение из игры и скриншот сцены. Вы вспоминаете не голое слово из списка, а момент, где его встретили.</span></li>
+ <li><span lang="en"><b>Your own words.</b> The cards contain exactly the words you didn't know, not someone else's list.</span><span lang="ru"><b>Ваши слова.</b> В карточках ровно те слова, которых вы не знали, а не чужой список.</span></li>
+ <li><span lang="en"><b>No manual work.</b> Making cards by hand is what makes most people quit Anki. CatchUp makes them for you in one click: the word, its dictionary form, translation, sentence, screenshot and audio.</span><span lang="ru"><b>Без ручной работы.</b> Именно ручное создание карточек заставляет большинство бросить Anki. CatchUp делает их за вас в один клик: слово, начальная форма, перевод, предложение, скриншот и озвучка.</span></li>
+</ul>
+<figure><img src="../../site/anki-iphone.jpg" alt="" loading="lazy" style="max-width:360px"><figcaption><span lang="en">The same card on a phone.</span><span lang="ru">Та же карточка на телефоне.</span></figcaption></figure>
+<h3 id="anki-phone"><span lang="en">On your phone</span><span lang="ru">На телефоне</span></h3>
+<p><span lang="en">Anki exists for Windows, Mac and Linux, for Android (<b>AnkiDroid</b>, free) and iPhone (<b>AnkiMobile</b>, paid). With a free <b>AnkiWeb</b> account the cards sync between devices: you save a word in a game in the evening, and review it on your phone on the way to work.</span><span lang="ru">Anki есть для Windows, Mac и Linux, для Android (<b>AnkiDroid</b>, бесплатно) и iPhone (<b>AnkiMobile</b>, платно). С бесплатным аккаунтом <b>AnkiWeb</b> карточки синхронизируются между устройствами: вечером сохранили слово в игре, утром повторили его с телефона по дороге.</span></p>
+<div class="note ok"><p><span lang="en"><b>Anki is optional.</b> Without it CatchUp works as usual and keeps your words in <a href="#words">My words</a>. You can also export them to Quizlet or a CSV file.</span><span lang="ru"><b>Anki не обязательна.</b> Без неё CatchUp работает как обычно и хранит слова в <a href="#words">Моих словах</a>. Их можно выгрузить и в Quizlet или в файл CSV.</span></p></div>
+<!-- ============ ANKI ============ -->
+<h2 id="anki"><span lang="en">Anki cards</span><span lang="ru">Карточки Anki</span></h2>
+<p><span lang="en">CatchUp sends saved words to Anki by itself. On a phone, the cards arrive through AnkiWeb sync.</span><span lang="ru">CatchUp сам отправляет сохранённые слова в Anki. На телефон карточки приходят через синхронизацию с AnkiWeb.</span></p>
+<h3 id="anki-setup"><span lang="en">Set up once</span><span lang="ru">Настроить один раз</span></h3>
+<ol>
+ <li><span lang="en">Install Anki from the official site <a href="https://apps.ankiweb.net">apps.ankiweb.net</a>.</span><span lang="ru">Установите Anki с официального сайта <a href="https://apps.ankiweb.net">apps.ankiweb.net</a>.</span></li>
+ <li><span lang="en">In Anki: <span class="ui">Tools</span> → <span class="ui">Add-ons</span> → <span class="ui">Get Add-ons…</span>, enter the AnkiConnect code <code>2055492159</code> and restart Anki.</span><span lang="ru">В Anki: <span class="ui">Инструменты</span> → <span class="ui">Дополнения</span> → <span class="ui">Загрузить дополнения…</span>, введите код AnkiConnect <code>2055492159</code> и перезапустите Anki.</span></li>
+ <li><span lang="en">Keep Anki open while you play. In CatchUp, <span class="ui">Settings</span> → <span class="ui">Anki</span> → <span class="ui">Check connection</span> should be green.</span><span lang="ru">Держите Anki открытым, пока играете. В CatchUp <span class="ui">Настройки</span> → <span class="ui">Anki</span> → <span class="ui">Проверить подключение</span> должно быть зелёным.</span></li>
+</ol>
+<p><span lang="en">The setup wizard checks all of this for you. If Anki is closed, saved words wait in a queue and are sent as soon as Anki opens.</span><span lang="ru">Мастер настройки проверит всё это сам. Если Anki закрыт, сохранённые слова ждут в очереди и уходят, как только Anki откроется.</span></p>
+<figure><img lang="en" src="../../site/docs/en-anki-setup.jpg" width="1200" height="750" alt="The Anki step of the setup wizard checks everything and gives you the add-on code." loading="lazy"><img lang="ru" src="../../site/docs/ru-anki-setup.jpg" width="1200" height="750" alt="Шаг «Anki» в мастере настройки всё проверит и даст код дополнения." loading="lazy"><figcaption><span lang="en">The Anki step of the setup wizard checks everything and gives you the add-on code.</span><span lang="ru">Шаг «Anki» в мастере настройки всё проверит и даст код дополнения.</span></figcaption></figure>
+<h3 id="anki-card"><span lang="en">What's on the card</span><span lang="ru">Что на карточке</span></h3>
+<figure><img src="../../site/anki-desk.jpg" alt="" loading="lazy"><figcaption><span lang="en">A card in Anki on the computer.</span><span lang="ru">Карточка в Anki на компьютере.</span></figcaption></figure>
+<ul>
+ <li><span lang="en"><b>Front:</b> the sentence from the game with the word highlighted, and the screenshot.</span><span lang="ru"><b>Лицевая сторона:</b> предложение из игры с выделенным словом и скриншот.</span></li>
+ <li><span lang="en"><b>Back:</b> the dictionary form with pronunciation, part of speech, the translation in context, a definition, synonyms and all examples.</span><span lang="ru"><b>Обратная сторона:</b> начальная форма с озвучкой, часть речи, перевод в контексте, определение, синонимы и все примеры.</span></li>
+ <li><span lang="en">Each language gets its own deck under <b>Tomato</b>: <i>Tomato::German</i>, <i>Tomato::Japanese</i>…</span><span lang="ru">У каждого языка своя колода внутри <b>Tomato</b>: <i>Tomato::Немецкий</i>, <i>Tomato::Японский</i>…</span></li>
+ <li><span lang="en">Cards adapt to light and dark themes and to a phone screen.</span><span lang="ru">Карточки подстраиваются под светлую и тёмную тему и под экран телефона.</span></li>
+</ul>
+<div class="note ok"><p><span lang="en"><b>Your progress is safe.</b> A new example or an edited translation updates the existing card, it doesn't create a new one. Review intervals, history and the card's deck are never changed. A word you delete in CatchUp stays in Anki.</span><span lang="ru"><b>Ваш прогресс в безопасности.</b> Новый пример или исправленный перевод обновляет существующую карточку, а не создаёт новую. Интервалы, история повторений и колода карточки никогда не меняются. Слово, удалённое в CatchUp, в Anki остаётся.</span></p></div>
+
+<!-- ============ VOICE ============ -->
+<h2 id="voice"><span lang="en">Pronunciation</span><span lang="ru">Озвучка</span></h2>
+<p><span lang="en">Anki reads words with the voices installed in Windows. Windows usually has only the voice of its own language (and often English), so a German or Japanese card stays silent until you add a voice: Windows <span class="ui">Settings</span> → <span class="ui">Time &amp; language</span> → <span class="ui">Speech</span> → <span class="ui">Add voices</span>.</span><span lang="ru">Anki читает слова голосами, установленными в Windows. Обычно в Windows есть только голос языка системы (и часто английский), поэтому немецкая или японская карточка молчит, пока не добавлен голос: «Параметры» Windows → <span class="ui">Время и язык</span> → <span class="ui">Речь</span> → <span class="ui">Добавить голоса</span>.</span></p>
+<ul>
+ <li><span lang="en"><span class="ui">Settings</span> → <span class="ui">Anki</span> → <span class="ui">Check pronunciation</span> shows which languages Anki can read and lets you listen. If a voice won't download through Windows Settings, there is an <span class="ui">Install…</span> button that does it with PowerShell (Windows asks for permission).</span><span lang="ru"><span class="ui">Настройки</span> → <span class="ui">Anki</span> → <span class="ui">Проверить озвучку</span> покажет, какие языки Anki сможет прочитать, и даст послушать. Если голос не скачивается через «Параметры», там есть кнопка <span class="ui">Установить…</span>, которая ставит его через PowerShell (Windows спросит разрешение).</span></li>
+ <li><span lang="en"><span class="ui">Audio in the card</span> records the word into a small MP3 inside the card, so it sounds on a phone too, even without voices.</span><span lang="ru"><span class="ui">Аудио в карточке</span> записывает слово в маленький MP3 прямо в карточку, и оно звучит даже на телефоне без голосов.</span></li>
+</ul>
+<figure><img lang="en" src="../../site/docs/en-settings-anki.jpg" width="1200" height="750" alt="Settings: Anki." loading="lazy"><img lang="ru" src="../../site/docs/ru-settings-anki.jpg" width="1200" height="750" alt="Настройки: Anki." loading="lazy"><figcaption><span lang="en">Settings: Anki.</span><span lang="ru">Настройки: Anki.</span></figcaption></figure>
+<div class="note"><p><span lang="en">Turning on <span class="ui">Audio in the card</span> for cards made by an older version adds a field to the card type, and Anki will ask for one full sync with AnkiWeb. Sync your phone first, then the computer, then turn the option on and choose <span class="ui">Upload to AnkiWeb</span> on the computer.</span><span lang="ru">Если включить <span class="ui">Аудио в карточке</span> для карточек из старой версии, в тип карточки добавится поле, и Anki попросит одну полную синхронизацию с AnkiWeb. Сначала синхронизируйте телефон, потом компьютер, затем включите галочку и на компьютере выберите <span class="ui">Загрузить в AnkiWeb</span>.</span></p></div>
+
+<!-- ============ DATA ============ -->
+<h2 id="data"><span lang="en">Your data</span><span lang="ru">Ваши данные</span></h2>
+<ul>
+ <li><span lang="en">Everything is stored on your computer in <code>%LOCALAPPDATA%\CatchUp</code>: settings, words, screenshots, downloaded dictionaries. Open it from <span class="ui">Settings</span> → <span class="ui">Advanced</span> → <span class="ui">Storage</span>.</span><span lang="ru">Всё хранится на вашем компьютере в <code>%LOCALAPPDATA%\CatchUp</code>: настройки, слова, скриншоты, скачанные словари. Открыть папку: <span class="ui">Настройки</span> → <span class="ui">Дополнительно</span> → <span class="ui">Хранилище</span>.</span></li>
+ <li><span lang="en">No accounts, no telemetry. The internet is used only for Gemini (if you added a key), for downloading dictionaries and models when you click the button, and for Anki sync through Anki itself.</span><span lang="ru">Ни аккаунтов, ни телеметрии. Интернет нужен только для Gemini (если вы добавили ключ), для скачивания словарей и моделей по кнопке и для синхронизации Anki через саму Anki.</span></li>
+ <li><span lang="en">The Gemini key is encrypted by Windows and can only be read under your Windows account on this computer.</span><span lang="ru">Ключ Gemini зашифрован средствами Windows: прочитать его можно только под вашей учётной записью Windows на этом компьютере.</span></li>
+ <li><span lang="en">Only the part of the screen around the cursor is sent to Gemini, and only when you press the hotkey.</span><span lang="ru">В Gemini уходит только область экрана около курсора и только по вашему нажатию.</span></li>
+</ul>
+
+<!-- ============ TROUBLE ============ -->
+<h2 id="trouble"><span lang="en">Troubleshooting</span><span lang="ru">Если не работает</span></h2>
+<p><span lang="en">Start with the <span class="ui">Home</span> page: problems are shown there as cards with a button to fix them.</span><span lang="ru">Начните с <span class="ui">Главной</span>: проблемы показаны там карточками с кнопкой, которая их исправляет.</span></p>
+<figure><img lang="en" src="../../site/docs/en-home-problems.jpg" width="1200" height="750" alt="The Home page: here the hotkeys are taken by another program, and Gemini and Anki are not set up yet." loading="lazy"><img lang="ru" src="../../site/docs/ru-home-problems.jpg" width="1200" height="750" alt="Главная: здесь горячие клавиши заняты другой программой, а Gemini и Anki ещё не настроены." loading="lazy"><figcaption><span lang="en">The Home page: here the hotkeys are taken by another program, and Gemini and Anki are not set up yet.</span><span lang="ru">Главная: здесь горячие клавиши заняты другой программой, а Gemini и Anki ещё не настроены.</span></figcaption></figure>
+<h3 id="t-hotkey"><span lang="en">Nothing happens on Alt+Q</span><span lang="ru">По Alt+Q ничего не происходит</span></h3>
+<p><span lang="en">The shortcut is probably taken by another app (graphics card overlays, Discord, recording apps). Change it in <span class="ui">Settings</span> → <span class="ui">Hotkeys</span> → <span class="ui">Change</span>. Also check that CatchUp is running: its icon should be in the tray.</span><span lang="ru">Скорее всего, сочетание занято другой программой (оверлеи видеокарты, Discord, программы записи). Смените его в <span class="ui">Настройки</span> → <span class="ui">Горячие клавиши</span> → <span class="ui">Изменить</span>. Проверьте и что CatchUp запущен: его значок должен быть в трее.</span></p>
+<h3 id="t-popup"><span lang="en">The pop-up doesn't show up over the game</span><span lang="ru">Окно перевода не появляется поверх игры</span></h3>
+<p><span lang="en">Switch the game to borderless or windowed mode. In exclusive full screen the game covers all other windows.</span><span lang="ru">Переключите игру в режим «оконный без рамки» или в окно. В эксклюзивном полноэкранном режиме игра перекрывает все остальные окна.</span></p>
+<h3 id="t-black"><span lang="en">The screenshot is black</span><span lang="ru">Снимок получается чёрным</span></h3>
+<p><span lang="en">Turn on <span class="ui">Settings</span> → <span class="ui">Text recognition</span> → <span class="ui">Game window capture</span> and switch the game to borderless mode. A yellow frame around the game for a moment is how Windows shows that a window is being captured.</span><span lang="ru">Включите <span class="ui">Настройки</span> → <span class="ui">Распознавание текста</span> → <span class="ui">Захват окна игры</span> и переключите игру в режим без рамки. Жёлтая рамка вокруг игры на мгновение — так Windows показывает, что окно снимается.</span></p>
+<h3 id="t-wrong"><span lang="en">The wrong word is recognized</span><span lang="ru">Распознаётся не то слово</span></h3>
+<p><span lang="en">Point right at the middle of the word. Check that <span class="ui">I'm learning</span> matches the language of the game text, or set the game's language in <span class="ui">Game profiles</span>. If a game font still doesn't work, <a href="https://github.com/Lskate/CatchUp/issues">open an issue</a> with a screenshot.</span><span lang="ru">Наводите курсор прямо на середину слова. Проверьте, что <span class="ui">Я изучаю</span> совпадает с языком текста игры, или задайте язык игры в <span class="ui">Профилях игр</span>. Если шрифт игры всё равно не читается, <a href="https://github.com/Lskate/CatchUp/issues">напишите нам</a> и приложите скриншот.</span></p>
+<h3 id="t-gemini"><span lang="en">Gemini: "model overloaded" or "limit reached"</span><span lang="ru">Gemini: «модель перегружена» или «лимит исчерпан»</span></h3>
+<p><span lang="en">"Overloaded" is temporary on Google's side: try again in a minute or pick another model. "Limit reached" means the free daily or per-minute limit ran out: wait for the reset or pick another model, each one has its own limit.</span><span lang="ru">«Перегружена» — временно, на стороне Google: повторите через минуту или выберите другую модель. «Лимит исчерпан» — кончился бесплатный дневной или поминутный лимит: дождитесь сброса или выберите другую модель, у каждой свой лимит.</span></p>
+<h3 id="t-key"><span lang="en">The key field is empty</span><span lang="ru">Поле ключа пустое</span></h3>
+<p><span lang="en">That's on purpose: the key is never shown. Whether it's saved is shown by the hint in the field and on the Home page. If you copied the settings from another computer, enter the key again.</span><span lang="ru">Так задумано: ключ никогда не показывается. Сохранён ли он, видно по подсказке в поле и на Главной. Если вы перенесли настройки с другого компьютера, введите ключ заново.</span></p>
+<h3 id="t-anki"><span lang="en">Words don't reach Anki</span><span lang="ru">Слова не доходят до Anki</span></h3>
+<p><span lang="en">Anki must be open with AnkiConnect installed (code <code>2055492159</code>). Check <span class="ui">Settings</span> → <span class="ui">Anki</span> → <span class="ui">Check connection</span>, then press <span class="ui">Sync now</span>. On the phone, sync Anki with AnkiWeb on both devices.</span><span lang="ru">Anki должен быть открыт, а AnkiConnect — установлен (код <code>2055492159</code>). Проверьте <span class="ui">Настройки</span> → <span class="ui">Anki</span> → <span class="ui">Проверить подключение</span> и нажмите <span class="ui">Синхронизировать сейчас</span>. Для телефона синхронизируйте Anki с AnkiWeb на обоих устройствах.</span></p>
+<h3 id="t-closed"><span lang="en">I closed the window, but the app is still running</span><span lang="ru">Закрыл окно, а программа работает</span></h3>
+<p><span lang="en">That's normal: CatchUp keeps listening for the hotkey from the tray. To quit, right-click the tray icon → <span class="ui">Exit</span>.</span><span lang="ru">Так и задумано: CatchUp продолжает слушать горячую клавишу из трея. Чтобы выйти, щёлкните значок в трее правой кнопкой → <span class="ui">Выход</span>.</span></p>
+<div class="note"><p><span lang="en">Didn't find your answer? <a href="https://github.com/Lskate/CatchUp/issues/new/choose">Open an issue on GitHub</a> and attach a screenshot of the place where it went wrong.</span><span lang="ru">Не нашли ответ? <a href="https://github.com/Lskate/CatchUp/issues/new/choose">Напишите на GitHub</a> и приложите скриншот места, где что-то пошло не так.</span></p></div>
+
+
+</article>
+
+<aside class="toc" aria-label="On this page">
+ <h4><span lang="en">On this page</span><span lang="ru">На этой странице</span></h4>
+ <ul></ul>
+</aside>
+</div>
+
+<footer><div class="in"><span>© 2026 Lskate · CatchUp</span><a href="https://github.com/Lskate/CatchUp">GitHub</a><a href="https://github.com/Lskate/CatchUp/issues"><span lang="en">Report a problem</span><span lang="ru">Сообщить о проблеме</span></a></div></footer>
+<script src="../../site/docs.js"></script>
+</body>
+</html>
