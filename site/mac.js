@@ -10,7 +10,7 @@ var html=document.documentElement;
 if(isMac){
  html.classList.add('os-mac');
  /* the same hotkeys on a Mac use Option instead of Alt; marked with .hk on the home page */
- document.querySelectorAll('.hk').forEach(function(e){e.textContent=e.textContent.replace('Alt+Shift+R','Option+Shift+R').replace('Alt+Q','Option+Q')});
+ document.querySelectorAll('.hk').forEach(function(e){e.textContent=e.textContent.replace('Alt+Shift+R','Option+Shift+R').replace('Alt+Q','Option+Q').replace(/^Alt$/,'Option')});
 }
 function on(){
  html.classList.add('mac-ready');
