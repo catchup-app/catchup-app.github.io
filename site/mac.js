@@ -12,10 +12,9 @@ function on(){
  html.classList.add('mac-ready');
  document.querySelectorAll('a.mac').forEach(function(a){a.href=DMG;a.removeAttribute('aria-disabled');a.removeAttribute('tabindex')});
  if(!isMac)return;
- /* a Mac visitor: the single header button downloads the dmg, and in pairs the Mac button comes first and is the main one */
+ /* a Mac visitor: the single header button downloads the dmg. The colours stay the same for everyone:
+    Windows red, macOS white (the owner's choice) */
  document.querySelectorAll('a.hdl').forEach(function(a){a.classList.remove('dl');a.href=DMG});
- document.querySelectorAll('.dlrow').forEach(function(r){var m=r.querySelector('a.mac'),w=r.querySelector('a.dl');if(!m||!w)return;
-  r.insertBefore(m,w);m.classList.remove('light');w.classList.add('light')});
 }
 function check(){
  if(READY){on();return}
