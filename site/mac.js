@@ -7,7 +7,11 @@ var DMG='https://github.com/Lskate/CatchUp-mac/releases/latest/download/CatchUp-
 var p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
 var isMac=/mac/i.test(p)&&!(navigator.maxTouchPoints>1); // iPad reports MacIntel too
 var html=document.documentElement;
-if(isMac)html.classList.add('os-mac');
+if(isMac){
+ html.classList.add('os-mac');
+ /* the same hotkeys on a Mac use Option instead of Alt; marked with .hk on the home page */
+ document.querySelectorAll('.hk').forEach(function(e){e.textContent=e.textContent.replace('Alt+Shift+R','Option+Shift+R').replace('Alt+Q','Option+Q')});
+}
 function on(){
  html.classList.add('mac-ready');
  document.querySelectorAll('a.mac').forEach(function(a){a.href=DMG;a.removeAttribute('aria-disabled');a.removeAttribute('tabindex')});

@@ -347,6 +347,8 @@ a.mac:not([aria-disabled]):hover .ic .ar{transition-delay:.8s;animation-delay:1.
 .btn:not(.light) .soonb{background:rgba(255,255,255,.2)}
 .mac-ready .soonb,.mac-ready .soon{display:none}
 .ready{display:none}.mac-ready .ready{display:inline}
+/* Mac visitors: hotkeys read Option+… (site/mac.js); phrase selection is hidden until the Mac app is confirmed to have it */
+.os-mac .phrase{display:none}
 .relinks{margin-top:16px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
 .lang{background:#211616;border-color:#3a2626}
 header.solid{background:rgba(18,12,12,.85);border-color:#2a1c1c}
@@ -377,8 +379,8 @@ footer{border-color:#2a1c1c}</style>
   <div class="wrap">
       <h1><span lang="en">Catch up on every word in the game</span><span lang="ru">Переводи слова прямо в игре</span></h1>
       <p class="lead">
-        <span lang="en">Point at a word and press <span class="kbd">Alt+Q</span>. CatchUp reads it off the screen and shows the translation on top of the game. One more click and the word is in Anki.</span>
-        <span lang="ru">Наведи на слово и нажми <span class="kbd">Alt+Q</span>. CatchUp прочитает его с экрана и покажет перевод поверх игры. Ещё один клик, и слово уже в Anki.</span>
+        <span lang="en">Point at a word and press <span class="kbd hk">Alt+Q</span>. CatchUp reads it off the screen and shows the translation on top of the game. One more click and the word is in Anki.</span>
+        <span lang="ru">Наведи на слово и нажми <span class="kbd hk">Alt+Q</span>. CatchUp прочитает его с экрана и покажет перевод поверх игры. Ещё один клик, и слово уже в Anki.</span>
       </p>
       <div class="getbox">
       <div class="dlrow">
@@ -397,7 +399,7 @@ footer{border-color:#2a1c1c}</style>
     <div class="gamewrap" id="gamewrap">
       <div class="game" id="game">
         <div class="scan" id="scan"></div>
-        <div class="keys" id="keys">Alt+Q</div>
+        <div class="keys hk" id="keys">Alt+Q</div>
         <div class="ghint" id="ghint"><span lang="en">Click any word in the game text</span><span lang="ru">Кликни по любому слову в тексте игры</span></div>
       </div>
       <div class="pop" id="pop" role="dialog" aria-label="CatchUp pop-up"><div class="card" id="pcard">
@@ -444,7 +446,7 @@ footer{border-color:#2a1c1c}</style>
   <div class="wrap split rev">
     <div>
       <h2 class="reveal"><span lang="en">Freeze frame for games without a cursor</span><span lang="ru">Стоп-кадр для игр без курсора</span></h2>
-      <p class="intro reveal" style="margin-bottom:0"><span lang="en">Press <span class="kbd">Alt+Shift+R</span> to pause the game and open the current frame with a regular cursor. Take your time selecting and saving words, then press <span class="kbd">Esc</span> to keep playing.</span><span lang="ru">Нажмите <span class="kbd">Alt+Shift+R</span>, чтобы остановить игру и открыть текущий кадр с обычным курсором. Спокойно выделяйте и сохраняйте слова, а затем нажмите <span class="kbd">Esc</span>, чтобы продолжить игру.</span></p>
+      <p class="intro reveal" style="margin-bottom:0"><span lang="en">Press <span class="kbd hk">Alt+Shift+R</span> to pause the game and open the current frame with a regular cursor. Take your time selecting and saving words, then press <span class="kbd">Esc</span> to keep playing.</span><span lang="ru">Нажмите <span class="kbd hk">Alt+Shift+R</span>, чтобы остановить игру и открыть текущий кадр с обычным курсором. Спокойно выделяйте и сохраняйте слова, а затем нажмите <span class="kbd">Esc</span>, чтобы продолжить игру.</span></p>
       <ul class="checks reveal">
         <li><span lang="en">Set your own pause key, or turn pausing off for online games</span><span lang="ru">Настройте клавишу паузы или отключите функцию для онлайн-игр</span></li>
         <li><span lang="en">CatchUp doesn't inject anything into the game, and there's nothing extra to install</span><span lang="ru">CatchUp не внедряется в игру, устанавливать дополнительно ничего не нужно</span></li>
@@ -461,7 +463,7 @@ footer{border-color:#2a1c1c}</style>
     <p class="intro reveal"><span lang="en">CatchUp was made for games, but it works in any window.</span><span lang="ru">CatchUp делали для игр, но он работает в любом окне.</span></p>
     <div class="features">
       <div class="feature reveal"><h3><span lang="en">Works with your games</span><span lang="ru">Видит игры</span></h3><p><span lang="en">DirectX and Vulkan games in borderless windowed mode. It captures the window the way screen recording does.</span><span lang="ru">DirectX- и Vulkan-игры в оконном режиме без рамки. Снимает окно так же, как запись экрана.</span></p></div>
-      <div class="feature reveal"><h3><span lang="en">Works with movies</span><span lang="ru">Видит фильмы</span></h3><p><span lang="en">Subtitles in video players and the browser. Pause the film, point at a word and press <span class="kbd">Alt+Q</span>.</span><span lang="ru">Субтитры в видеоплеерах и браузере. Поставь фильм на паузу, наведи на слово и нажми <span class="kbd">Alt+Q</span>.</span></p></div>
+      <div class="feature reveal"><h3><span lang="en">Works with movies</span><span lang="ru">Видит фильмы</span></h3><p><span lang="en">Subtitles in video players and the browser. Pause the film, point at a word and press <span class="kbd hk">Alt+Q</span>.</span><span lang="ru">Субтитры в видеоплеерах и браузере. Поставь фильм на паузу, наведи на слово и нажми <span class="kbd hk">Alt+Q</span>.</span></p></div>
       <div class="feature reveal"><h3><span lang="en">Meaning in context</span><span lang="ru">Смысл по контексту</span></h3><p><span lang="en">Gemini explains the word in this sentence and understands idioms like "kick the bucket". Optional, with your own free key.</span><span lang="ru">Gemini объясняет слово в этом предложении и понимает идиомы. По желанию, со своим бесплатным ключом.</span></p></div>
       <div class="feature reveal"><h3><span lang="en">Your data stays on your PC</span><span lang="ru">Данные остаются у тебя</span></h3><p><span lang="en">Words and settings are stored locally, and your key is encrypted by Windows. No accounts, no telemetry.</span><span lang="ru">Слова и настройки хранятся на компьютере, ключ шифрует Windows. Без аккаунтов и телеметрии.</span></p></div>
     </div>
@@ -524,9 +526,9 @@ footer{border-color:#2a1c1c}</style>
     <div class="steps">
       <div class="step reveal"><div class="n">1</div>
         <h3><span lang="en">Point at a word</span><span lang="ru">Наведи на слово</span></h3>
-        <p><span lang="en">Works in any window. To grab a whole phrase, hold <span class="kbd">Alt</span> and move the cursor across the words.</span><span lang="ru">В любом окне. Чтобы взять целую фразу, зажми <span class="kbd">Alt</span> и проведи по словам.</span></p></div>
+        <p><span lang="en">Works in any window.<span class="phrase"> To grab a whole phrase, hold <span class="kbd">Alt</span> and move the cursor across the words.</span></span><span lang="ru">В любом окне.<span class="phrase"> Чтобы взять целую фразу, зажми <span class="kbd">Alt</span> и проведи по словам.</span></span></p></div>
       <div class="step reveal"><div class="n">2</div>
-        <h3><span lang="en">Press <span class="kbd">Alt+Q</span></span><span lang="ru">Нажми <span class="kbd">Alt+Q</span></span></h3>
+        <h3><span lang="en">Press <span class="kbd hk">Alt+Q</span></span><span lang="ru">Нажми <span class="kbd hk">Alt+Q</span></span></h3>
         <p><span lang="en">You'll see the dictionary form and its meanings. Add a free Gemini key to also see what the word means in this sentence.</span><span lang="ru">Появятся начальная форма и значения. С бесплатным ключом Gemini ещё и смысл слова в этом предложении.</span></p></div>
       <div class="step reveal"><div class="n">3</div>
         <h3><span lang="en">Save it</span><span lang="ru">Сохрани</span></h3>
