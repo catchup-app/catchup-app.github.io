@@ -2,7 +2,7 @@
    Until the first CatchUp-mac release with CatchUp-mac.dmg exists they stay greyed out with "Coming soon".
    They turn on by themselves as soon as GitHub reports that release. To turn them on by hand, set READY=true. */
 (function(){
-var READY=false;
+var READY=true;
 var DMG='https://github.com/Lskate/CatchUp-mac/releases/latest/download/CatchUp-mac.dmg';
 var p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
 var isMac=/mac/i.test(p)&&!(navigator.maxTouchPoints>1); // iPad reports MacIntel too
