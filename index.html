@@ -335,16 +335,14 @@ section h2{font-weight:600;font-size:38px}
 @media (min-width:1000px){.hero .dlrow{align-items:flex-start}.hero .getbox{align-items:flex-start;max-width:400px}}
 a.mac[aria-disabled]{opacity:.55;cursor:default;box-shadow:none}
 a.mac[aria-disabled]:hover{transform:none;box-shadow:none}
-/* the Apple icon on hover: while "Coming soon" the apple swings on its stem;
-   once the download is on, it falls out of the button and the download arrow comes in */
-.btn.mac .ic .win{transform-origin:50% 8%}
-a.mac[aria-disabled]:hover .ic .win{transform:none;animation:appleSwing 1s ease-in-out}
+/* the Apple icon on hover: while "Coming soon" nothing moves;
+   once the download is on, the apple spins like a tossed coin, drops away and the download arrow comes in */
+a.mac[aria-disabled]:hover .ic .win{transform:none}
 a.mac[aria-disabled]:hover .ic .ar{transform:translateY(-120%);animation:none}
-a.mac:not([aria-disabled]):hover .ic .win{transform:none;animation:appleFall .55s cubic-bezier(.5,0,.9,.5) forwards}
-a.mac:not([aria-disabled]):hover .ic .ar{animation-delay:.4s}
-@keyframes appleSwing{0%,100%{transform:rotate(0)}18%{transform:rotate(-18deg)}42%{transform:rotate(13deg)}64%{transform:rotate(-7deg)}82%{transform:rotate(3deg)}}
-@keyframes appleFall{0%{transform:none}28%{transform:translateY(-3px) rotate(-12deg)}100%{transform:translateY(140%) rotate(35deg)}}
-@media (prefers-reduced-motion:reduce){a.mac[aria-disabled]:hover .ic .win{animation:none}a.mac:not([aria-disabled]):hover .ic .win{animation:none;transform:translateY(120%)}}
+a.mac:not([aria-disabled]):hover .ic .win{transform:none;animation:appleFlip .38s ease-in forwards}
+a.mac:not([aria-disabled]):hover .ic .ar{transition-delay:.28s;animation-delay:.55s}
+@keyframes appleFlip{0%{transform:none}70%{transform:rotateY(540deg)}100%{transform:rotateY(720deg) translateY(140%)}}
+@media (prefers-reduced-motion:reduce){a.mac:not([aria-disabled]):hover .ic .win{animation:none;transform:translateY(120%)}a.mac:not([aria-disabled]):hover .ic .ar{transition-delay:0s}}
 .soonb{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(0,0,0,.12);border-radius:999px;padding:3px 8px}
 .btn:not(.light) .soonb{background:rgba(255,255,255,.2)}
 .mac-ready .soonb,.mac-ready .soon{display:none}
