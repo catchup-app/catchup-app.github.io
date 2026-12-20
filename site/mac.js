@@ -10,7 +10,14 @@ var html=document.documentElement;
 if(isMac){
  html.classList.add('os-mac');
  /* the same hotkeys on a Mac use Option instead of Alt; marked with .hk on the home page */
- document.querySelectorAll('.hk').forEach(function(e){e.textContent=e.textContent.replace('Alt+Shift+R','Option+Shift+R').replace('Alt+Q','Option+Q').replace(/^Alt$/,'Option')});
+ /* the pixel font has no ⌥ / ⇧, so they are drawn as pixel glyphs in the same style */
+ function px(rows,label){var w=rows[0].length,h=rows.length,r='';
+  rows.forEach(function(s,y){for(var x=0;x<w;x++)if(s[x]==='#')r+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02"/>'});
+  return '<svg class="mkg" role="img" aria-label="'+label+'" viewBox="0 0 '+w+' '+h+'" style="height:.6em;width:'+(.6*w/h)+'em;fill:currentColor;vertical-align:baseline;margin:0 .06em" shape-rendering="crispEdges">'+r+'</svg>'}
+ var OPT=px(['###..####','...#.....','...#.....','....#....','....#....','.....#...','.....####'],'Option'),
+     SHIFT=px(['...#...','..#.#..','.#...#.','##...##','..#.#..','..#.#..','..###..'],'Shift');
+ document.querySelectorAll('.hk').forEach(function(e){var t=e.textContent;
+  if(t==='Alt+Shift+R')e.innerHTML=OPT+SHIFT+'R';else if(t==='Alt+Q')e.innerHTML=OPT+'Q';else if(t==='Alt')e.innerHTML=OPT});
 }
 function on(){
  html.classList.add('mac-ready');
