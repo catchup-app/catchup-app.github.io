@@ -329,6 +329,15 @@ section h2{font-weight:600;font-size:38px}
 .btn:hover{background:linear-gradient(135deg,#ff4447,#d81a22);box-shadow:0 16px 36px -12px rgba(235,30,40,.95)}
 .btn.small{box-shadow:none}
 .btn.light{background:#fff;color:#111;box-shadow:0 10px 30px -12px rgba(255,255,255,.35)}
+/* macOS buttons: greyed out with "Coming soon" until the first Mac release (site/mac.js turns them on) */
+.dlrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media (min-width:1000px){.hero .dlrow{justify-content:flex-start}.hero .getbox{align-items:flex-start;max-width:400px}}
+a.mac[aria-disabled]{opacity:.55;cursor:default;pointer-events:none;box-shadow:none}
+.soonb{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(0,0,0,.12);border-radius:999px;padding:3px 8px}
+.btn:not(.light) .soonb{background:rgba(255,255,255,.2)}
+.mac-ready .soonb,.mac-ready .soon{display:none}
+.ready{display:none}.mac-ready .ready{display:inline}
+.relinks{margin-top:16px;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
 .lang{background:#211616;border-color:#3a2626}
 header.solid{background:rgba(18,12,12,.85);border-color:#2a1c1c}
 details{border-color:#352323}
@@ -348,7 +357,7 @@ footer{border-color:#2a1c1c}</style>
     </nav>
     <div class="spacer"></div>
     <div class="langsw" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
-    <a class="btn small light dl" href="https://github.com/Lskate/CatchUp/releases/latest"><span lang="en">Download</span><span lang="ru">Скачать</span></a>
+    <a class="btn small light dl hdl" href="https://github.com/Lskate/CatchUp/releases/latest"><span lang="en">Download</span><span lang="ru">Скачать</span></a>
   </div>
 </header>
 
@@ -362,11 +371,17 @@ footer{border-color:#2a1c1c}</style>
         <span lang="ru">Наведи на слово и нажми <span class="kbd">Alt+Q</span>. CatchUp прочитает его с экрана и покажет перевод поверх игры. Ещё один клик, и слово уже в Anki.</span>
       </p>
       <div class="getbox">
+      <div class="dlrow">
       <a class="btn dl" href="https://github.com/Lskate/CatchUp/releases/latest">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
-        <span lang="en">Download for free</span><span lang="ru">Скачать бесплатно</span>
+        <span lang="en">Download for Windows</span><span lang="ru">Скачать для Windows</span>
       </a>
-      <div class="sub"><span class="ver"></span><span lang="en">beta · Windows 10 and newer</span><span lang="ru">бета · Windows 10 и новее</span></div>
+      <a class="btn light mac" aria-disabled="true" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+        <span>macOS</span><span class="soonb"><span lang="en">Coming soon</span><span lang="ru">Скоро</span></span>
+      </a>
+      </div>
+      <div class="sub"><span class="ver"></span><span lang="en">free · beta · Windows 10+<span class="ready"> · macOS 14+</span></span><span lang="ru">бесплатно · бета · Windows 10+<span class="ready"> · macOS 14+</span></span></div>
       </div>
 
     <div class="gamewrap" id="gamewrap">
@@ -515,11 +530,15 @@ footer{border-color:#2a1c1c}</style>
     <div class="mascotbox"><img src="catchup-mascot.png" alt=""><div class="shine"><div class="lens l"><i class="wide"></i><i class="thin"></i></div><div class="lens r"><i class="wide"></i><i class="thin"></i></div></div></div>
     <h2><span lang="en">Try it in your game</span><span lang="ru">Попробуй в своей игре</span></h2>
     <p class="intro" style="margin:0 auto 32px"><span lang="en">Setup takes a couple of minutes.</span><span lang="ru">Настройка занимает пару минут.</span></p>
+    <div class="dlrow">
     <a class="btn dl" href="https://github.com/Lskate/CatchUp/releases/latest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span lang="en">Download for Windows</span><span lang="ru">Скачать для Windows</span></a>
-    <div style="margin-top:16px;font-size:15px"><a href="https://github.com/Lskate/CatchUp/releases/latest"><span lang="en">Portable version and release notes</span><span lang="ru">Портативная версия и описание релиза</span></a></div>
+    <a class="btn light mac" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.62c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.9 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg><span lang="en">Download for macOS</span><span lang="ru">Скачать для macOS</span><span class="soonb"><span lang="en">Coming soon</span><span lang="ru">Скоро</span></span></a>
+    </div>
+    <div class="relinks"><a href="https://github.com/Lskate/CatchUp/releases/latest"><span lang="en">Windows: portable version and release notes</span><span lang="ru">Windows: портативная версия и описание релиза</span></a><a href="https://github.com/Lskate/CatchUp-mac/releases"><span lang="en">macOS: all releases on GitHub</span><span lang="ru">macOS: все релизы на GitHub</span></a></div>
     <div class="stats">
       <div class="stat"><b>$0</b><span lang="en">free, no Pro version</span><span lang="ru">бесплатно, без Pro-версии</span></div>
       <div class="stat"><b>Windows 10+</b><span lang="en">x64, everything included</span><span lang="ru">x64, всё уже внутри</span></div>
+      <div class="stat"><b>macOS 14+</b><span class="soon"><span lang="en">coming soon</span><span lang="ru">скоро</span></span><span class="ready"><span lang="en">one .dmg, drag to Applications</span><span lang="ru">один .dmg, перетащить в «Программы»</span></span></div>
     </div>
   </div>
 </section>
@@ -893,6 +912,7 @@ var dls=document.querySelectorAll('a.btn.dl');[dls[dls.length-1]].forEach(functi
 });
 })();
 </script>
+<script src="site/mac.js"></script>
 <script>
 (function(){
  if(location.href.slice(-1)==='#')history.replaceState(null,'',location.pathname+location.search);

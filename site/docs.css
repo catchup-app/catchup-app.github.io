@@ -26,6 +26,10 @@ nav.links a:hover,nav.links a.on{background:rgba(255,255,255,.06);color:#fff;tex
 .langsw button.on{background:#fff;color:#111}
 .dlb{display:inline-flex;align-items:center;background:#fff;color:#111;font-weight:600;border-radius:999px;padding:8px 16px;font-size:14px}
 .dlb:hover{background:#f1f1f1;text-decoration:none}
+/* macOS download: greyed out with "Coming soon" until the first Mac release (site/mac.js turns it on) */
+a.mac[aria-disabled]{opacity:.55;cursor:default;pointer-events:none}
+.dlb .soonb{margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(0,0,0,.12);border-radius:999px;padding:2px 7px}
+.mac-ready .soonb,.mac-ready p.soon{display:none}
 
 /* three columns: sections, article, on this page */
 .layout{max-width:1320px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:230px minmax(0,1fr) 220px;gap:48px}
